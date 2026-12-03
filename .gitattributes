@@ -1,0 +1,7 @@
+# Mark vendored third-party dependencies and generated catalogs so GitHub Linguist classifies the repository accurately as C++
+server/include/sqlite3.c linguist-vendored
+server/include/sqlite3.h linguist-vendored
+server/include/nlohmann/** linguist-vendored
+03_Raven_Studio/dreamweaver/core/** linguist-vendored
+03_Raven_Studio/dreamweaver/codemirror/** linguist-vendored
+knowledge/raven_open_library_catalog.* linguist-generated=true

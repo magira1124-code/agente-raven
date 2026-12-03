@@ -1,0 +1,21 @@
+{
+  "module": "bench_calibrated_match",
+  "engine_raven": "Raven Native Core C++20",
+  "engine_baseline": "Negamax Alpha-Beta BMI2 Baseline",
+  "depth_raven": 5,
+  "depth_baseline": 5,
+  "total_games": 40,
+  "raven_wins": 16,
+  "raven_wins_white": 9,
+  "raven_wins_black": 7,
+  "baseline_wins": 3,
+  "draws": 21,
+  "raven_score_pct": 66.25,
+  "relative_delta_elo": 117.165,
+  "confidence_interval_95": [11.094, 250.811],
+  "elo_error_margin": 119.858,
+  "total_raven_nodes": 12668090,
+  "raven_nps": 775308,
+  "total_match_duration_s": 30.7635,
+  "watermark": "0x4E495256454E"
+}

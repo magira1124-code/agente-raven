@@ -1,0 +1,15 @@
+{
+  "module": "bench_profiling_tier3",
+  "move_generation_ns": 487.97,
+  "pesto_evaluation_ns": 805.24,
+  "spsc_roundtrip_ns": 0.88,
+  "search_d3_us": 3677.35,
+  "avg_nodes_d3": 291,
+  "breakdown_pct": {
+    "search_and_tt": 89.7664,
+    "move_generation_bmi2": 3.86145,
+    "pesto_eval": 6.3721,
+    "spsc_ipc": 4.78605e-05
+  },
+  "watermark": "0x4E495256454E"
+}

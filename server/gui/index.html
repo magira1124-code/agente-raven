@@ -1,0 +1,161 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raven GPT 2.0 + CasaOS Soberano — C++20 Nativo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- PANTALLA DE AUTENTICACIÓN -->
+  <div id="loginOverlay">
+    <div class="login-card">
+      <h2>🦅 Raven GPT 2.0</h2>
+      <p>Servidor Privado Soberano (C++20 Native • CasaOS Drive • Zero Python)</p>
+      
+      <form id="loginForm" onsubmit="event.preventDefault(); Login();">
+        <div class="login-field">
+          <label>USUARIO</label>
+          <input type="text" id="loginUser" placeholder="admin o usuario" required autocomplete="username">
+        </div>
+        <div class="login-field">
+          <label>CONTRASEÑA</label>
+          <input type="password" id="loginPass" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn-login" id="btnLogin">INGRESAR AL SISTEMA</button>
+        <div class="login-error" id="loginError">Usuario o contraseña incorrectos.</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- APLICACIÓN PRINCIPAL -->
+  <div class="app-container">
+    
+    <!-- BARRA LATERAL -->
+    <aside class="sidebar">
+      <!-- Selector de Módulo -->
+      <div class="sidebar-nav">
+        <button class="nav-tab active" id="tabChat" onclick="CambiarVista('chat')">
+          💬 Raven GPT
+        </button>
+        <button class="nav-tab" id="tabDrive" onclick="CambiarVista('drive')">
+          🗂️ CasaOS Drive
+        </button>
+      </div>
+
+      <div class="sidebar-header" id="sidebarChatHeader">
+        <button class="btn-new-chat" onclick="NuevoChat()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          Nuevo Chat
+        </button>
+      </div>
+      
+      <!-- Lista de chats -->
+      <div class="chat-history" id="chatHistoryList">
+        <!-- Generado dinámicamente -->
+      </div>
+      
+      <!-- Footer de usuario -->
+      <div class="sidebar-footer">
+        <div class="user-badge">
+          <div class="user-avatar" id="avatarLetter">A</div>
+          <span id="userNameLabel">Admin</span>
+        </div>
+        <button class="btn-logout" onclick="Logout()" title="Cerrar sesión">Salir</button>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <main class="main-chat">
+      <header class="chat-topbar">
+        <div class="chat-title">
+          <span id="topbarTitle">🦅 Raven GPT</span>
+          <span style="font-weight: normal; color: var(--text-muted); font-size: 13px;" id="topbarSubtitle">| Cerebro Soberano Autónomo (Modelo Puro)</span>
+        </div>
+        <div class="status-pills">
+          <div class="pill pill-green" id="pillStatus">● Dual Engine 4242/4243 Online</div>
+          <div class="pill pill-blue">C++20 Nativo &lt;7.6MB RAM</div>
+        </div>
+      </header>
+
+      <!-- VISTA 1: CHATGPT STYLE -->
+      <div id="viewChat" class="view-panel active">
+        <!-- CONTENEDOR DE MENSAJES -->
+        <div class="messages-container" id="messagesContainer">
+          <div class="message-row raven">
+            <div class="avatar-icon raven">🦅</div>
+            <div class="message-content">
+              <b>Bienvenido a Raven GPT 2.0 Soberano</b><br>
+              Este sistema corre sobre un servidor nativo multihilo compilado en <b>C++20 puro</b> con persistencia SQLite3 WAL, comunicándose con la red neuronal Raven Local.<br><br>
+              ¿En qué puedo ayudarte hoy?
+            </div>
+          </div>
+        </div>
+
+        <!-- INPUT BOX -->
+        <div class="input-area">
+          <div class="input-box-wrapper">
+            <textarea 
+              id="chatPrompt" 
+              class="chat-textarea" 
+              placeholder="Escribe un mensaje a Raven..." 
+              rows="1"
+              onkeydown="HandleKeyDown(event)"
+              oninput="AutoResize(this)"
+            ></textarea>
+            <button class="btn-send" id="btnSend" onclick="EnviarMensaje()" title="Enviar mensaje">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+          </div>
+          <div class="input-footer">
+            Raven Local v2.5 Dual-Engine • Silicio Puro C++20 • Sin telemetría externa • Red Privada Cloudflare MASQUE
+          </div>
+        </div>
+      </div>
+
+      <!-- VISTA 2: CASAOS SOVEREIGN DRIVE -->
+      <div id="viewDrive" class="view-panel" style="display:none;">
+        <div class="drive-toolbar">
+          <div class="drive-breadcrumbs" id="driveBreadcrumbs">
+            <span class="crumb active" onclick="NavegarCarpeta('')">📁 Raíz</span>
+          </div>
+          <div class="drive-actions">
+            <label class="btn-action btn-upload" title="Subir archivo al nodo">
+              ⬆️ Subir Archivo
+              <input type="file" id="fileUploadInput" onchange="SubirArchivo(this)" style="display:none;">
+            </label>
+            <button class="btn-action" onclick="CrearCarpetaModal()" title="Crear carpeta">➕ Nueva Carpeta</button>
+            <button class="btn-action" onclick="CargarArchivos()" title="Refrescar">🔄 Actualizar</button>
+          </div>
+        </div>
+
+        <!-- Lista de Archivos -->
+        <div class="drive-content" id="driveContent">
+          <table class="drive-table">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Tamaño</th>
+                <th>Modificado</th>
+                <th style="text-align:right;">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="driveFileList">
+              <!-- Renderizado dinámico -->
+            </tbody>
+          </table>
+        </div>
+        <div class="input-footer" style="padding:10px 20px;">
+          CasaOS Soberano C++20 • Carpeta Compartida Segura: <code>data/shared/</code> • Acceso Cifrado por Token
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

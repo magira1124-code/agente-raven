@@ -1,0 +1,98 @@
+# ============================================================================
+# AGENTE RAVEN - SOVEREIGN REPOSITORY GITIGNORE
+# Watermark: 0x4E495256454E
+# ============================================================================
+
+# Security & Credentials (Mandato Constitucional: Cero Claves en Git)
+*.env
+*.env.*
+*.key
+*.pem
+*.secret
+*bybit_secret*
+*api_secret*
+credentials.json
+
+# Private Business Plans & Financial Strategies (Estricta Privacidad Comercial)
+*business_plan*
+*plan_negocios*
+*monetizacion*
+*planes*
+*presupuesto*
+*estrategia_comercial*
+*pricing*
+*finanzas*
+*revenue*
+*commercial*
+*oportunidades*
+*verified_opportunities*
+PLAN_MAESTRO_*
+demos_ica/
+Raven_Native_Core/tools/raven_local_biz_studio.cpp
+Raven_Native_Core/tools/raven_opportunity_radar.cpp
+
+# Blindaje estricto: Cero datos clinicos, cero ERP
+*clinica*
+*paciente*
+*historia*
+*liquidacion*
+*factura*
+*iafas*
+*expediente*
+data/
+scratch/
+
+# Binaries & Compiled Artifacts (Fuente C++20 Puro)
+*.exe
+*.o
+*.obj
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+bin/
+obj/
+build/
+
+# Heavy Weights & Datastores (Pesos se compilan o descargan en local)
+*.bin
+*.qbin
+*.gguf
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Temporary, Logs and Cache
+*.log
+*.tmp
+*.bak
+*.swp
+node_modules/
+__pycache__/
+.vscode/
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Audited Repositories & Temporary Clones
+thegraph_audit/
+audits_base/
+audits/
+
+# Third-party copyrighted textbooks (keep local only, never push to public Git)
+knowledge/books_raw/*.txt
+knowledge/books_raw/*.pdf
+*.lock
+
+# Proprietary quant / arbitrage strategies (keep private, never push to public showcase)
+*polymarket*
+*attention_coupling*
+Raven_Native_Core/include/quant/
+
+# Uncompressed rendered bitmaps & large external metadata dumps
+*.bmp
+knowledge/raven_open_library_catalog.*

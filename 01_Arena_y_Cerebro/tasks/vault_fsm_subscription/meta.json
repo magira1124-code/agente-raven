@@ -1,0 +1,12 @@
+{
+  "id": "vault.fsm.subscription_lifecycle",
+  "source": "especificacion_y_vault_canonico_tumi_v6_1.md#FSM",
+  "claim": "1) remaining_sec == 0 => state != ACTIVE. 2) state == REVOKED => renew(amount) == REVOKED (sin resurrección zombie).",
+  "kind": "state_machine_invariant",
+  "lean_file": "SubscriptionFSM.lean",
+  "cpp_test_file": "test_fsm_subscription.cpp",
+  "oracle": {
+    "cpp_runner": "g++ -std=c++20 -O3 test_fsm_subscription.cpp -o test_fsm && ./test_fsm",
+    "expected_exit_code": 0
+  }
+}

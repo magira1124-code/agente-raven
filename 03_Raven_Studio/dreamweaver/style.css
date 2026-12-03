@@ -1,0 +1,245 @@
+:root {
+    --dw-bg: #2d2d2d; /* Color gris oscuro clásico de Dreamweaver */
+    --dw-panel-bg: #333333;
+    --dw-header: #1e1e1e;
+    --dw-border: #444444;
+    --dw-text: #cccccc;
+    
+    /* Inyección Royal Peace */
+    --royal-purple: #6A0DAD;
+    --peace-blue: #00E5FF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--dw-bg);
+    color: var(--dw-text);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* --- Menu Bar Superior --- */
+.menubar {
+    height: 30px;
+    background-color: #f0f0f0; /* Classic light menu bar */
+    color: #000;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    font-size: 13px;
+    border-bottom: 1px solid #ccc;
+}
+.brand-logo {
+    background: var(--royal-purple);
+    color: #fff;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-right: 5px;
+    font-weight: bold;
+}
+.menu-item {
+    padding: 0 10px;
+    cursor: pointer;
+}
+.menu-item:hover, .menu-item.active {
+    background-color: #ddd;
+}
+.spacer {
+    flex-grow: 1;
+}
+.view-toggles {
+    display: flex;
+    background: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-right: 10px;
+    border: 1px solid #ccc;
+}
+.toggle-btn {
+    border: none;
+    background: transparent;
+    padding: 4px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    border-right: 1px solid #ccc;
+}
+.toggle-btn:last-child { border: none; }
+.toggle-btn.active {
+    background-color: var(--royal-purple);
+    color: #fff;
+    font-weight: bold;
+}
+
+/* --- Toolbar Secundaria --- */
+.toolbar {
+    height: 40px;
+    background-color: var(--dw-header);
+    border-bottom: 1px solid var(--dw-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    font-size: 13px;
+}
+.tool-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.tool-group.right { color: var(--peace-blue); }
+
+/* --- Workspace Split --- */
+.workspace {
+    display: flex;
+    flex-grow: 1;
+    height: calc(100vh - 70px);
+}
+
+.main-editor {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    min-width: 0;
+}
+
+/* Mitad Superior: Diseño */
+.design-view {
+    flex-grow: 1;
+    background-color: #1a1a1a; /* Más oscuro para contrastar con el iframe blanco */
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    overflow: auto;
+}
+#livePreview {
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    border: none;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    border: 2px solid var(--peace-blue);
+    border-radius: 4px;
+}
+
+/* Gutter Horizontal */
+.gutter-h {
+    height: 8px;
+    background-color: var(--dw-border);
+    cursor: row-resize;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+.gutter-h .handle {
+    width: 40px;
+    height: 2px;
+    background: #888;
+}
+.gutter-h:hover, .gutter-h:active {
+    background-color: var(--royal-purple);
+}
+
+/* Mitad Inferior: Código */
+.code-view {
+    height: 40%;
+    background-color: #1e1e1e;
+    position: relative;
+}
+
+/* CodeMirror Overrides for Dark Theme (VS Code / Dreamweaver style) */
+.CodeMirror {
+    height: 100% !important;
+    font-family: 'JetBrains Mono', Consolas, monospace !important;
+    font-size: 14px;
+    background: #1e1e1e !important;
+    color: #d4d4d4 !important;
+}
+.CodeMirror-gutters {
+    background: #252526 !important;
+    border-right: 1px solid #444 !important;
+}
+.CodeMirror-linenumber { color: #858585 !important; }
+.cm-s-default .cm-tag { color: #569cd6 !important; }
+.cm-s-default .cm-attribute { color: #9cdcfe !important; }
+.cm-s-default .cm-string { color: #ce9178 !important; }
+.cm-s-default .cm-keyword { color: var(--royal-purple) !important; font-weight: bold; }
+.cm-s-default .cm-property { color: var(--peace-blue) !important; }
+
+/* --- Barra Lateral Derecha --- */
+.sidebar {
+    width: 280px;
+    background-color: var(--dw-panel-bg);
+    border-left: 1px solid var(--dw-border);
+    display: flex;
+    flex-direction: column;
+}
+
+.panel {
+    border-bottom: 1px solid var(--dw-border);
+    display: flex;
+    flex-direction: column;
+    max-height: 33%;
+}
+
+.panel-header {
+    background-color: var(--dw-bg);
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+    border-bottom: 1px solid var(--dw-border);
+    color: #eee;
+}
+
+.panel-content {
+    padding: 10px;
+    font-size: 12px;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.section-title {
+    font-weight: bold;
+    color: #aaa;
+    margin-bottom: 5px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--dw-border);
+}
+
+.list-item {
+    padding: 4px 5px;
+    cursor: pointer;
+}
+.list-item:hover { background: rgba(255,255,255,0.05); }
+.list-item.active { background: rgba(106, 13, 173, 0.4); color: #fff; }
+
+.prop-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+    padding: 2px 0;
+}
+.color-box {
+    width: 20px;
+    height: 20px;
+    border: 1px solid #000;
+    border-radius: 2px;
+}
+
+.dom-tree .tag { color: #569cd6; font-weight: bold; }
+.dom-tree .class { color: #9cdcfe; }
+.file-tree div { padding: 3px 0; cursor: pointer; }
+.file-tree div:hover { color: #fff; }
+.file-tree div.active { background: rgba(0, 229, 255, 0.2); color: var(--peace-blue); }

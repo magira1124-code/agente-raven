@@ -1,0 +1,70 @@
+name: Raven C++20 Formal & Hygiene CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify-cpp20-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify MinGW-w64 g++ toolchain
+        run: |
+          g++ --version
+
+      - name: Repository hygiene gate (zero secrets, GGUF, BMP, copyrighted books, quant)
+        run: |
+          $bad = @()
+          $bad += Get-ChildItem -Recurse -File -Filter "*.env"
+          $bad += Get-ChildItem -Recurse -File -Filter "*.gguf"
+          $bad += Get-ChildItem -Recurse -File -Filter "*.bmp"
+          $bad += Get-ChildItem -Path "knowledge/books_raw" -File -Filter "*.txt" -ErrorAction SilentlyContinue
+          $bad += Get-ChildItem -Recurse -File | Where-Object { $_.Name -match '(?i)(polymarket|attention_coupling|start_raven_local_llm)' }
+          if ($bad.Count -gt 0) {
+            $bad | ForEach-Object { Write-Error "Hygiene violation: $($_.FullName)" }
+            exit 1
+          }
+          Write-Host "HYGIENE_GATE=PASS (0 forbidden artifacts)"
+
+      - name: Build & verify RVFL / CoC Oracle (Q.E.D. + axiom rejection)
+        run: |
+          New-Item -ItemType Directory -Path build_ci -Force | Out-Null
+          g++ -std=c++20 -O2 -IRaven_Native_Core/include -o build_ci/rvfl_ci.exe Raven_Native_Core/src/rvfl_cli.cpp
+          Set-Content -Path build_ci/ok.lean -Value "theorem id_ok : (A : Prop) -> A -> A := fun (A : Prop) => fun (h : A) => h`n" -Encoding ASCII
+          Set-Content -Path build_ci/bad.lean -Value "axiom boom : False`ntheorem bad_ok : False := boom`n" -Encoding ASCII
+          ./build_ci/rvfl_ci.exe build_ci/ok.lean --goal id_ok "(A : Prop) -> A -> A"
+          if ($LASTEXITCODE -ne 0) { throw "Valid CoC proof failed!" }
+          ./build_ci/rvfl_ci.exe build_ci/bad.lean --goal bad_ok "False"
+          if ($LASTEXITCODE -eq 0) { throw "Axiom proof was NOT rejected!" }
+          Write-Host "RVFL_ORACLE_CI=PASS"
+          exit 0
+
+      - name: Build & run Discovery v2 Red-Team CoC / Heyting G3 / Anti-Vacuity Self-Test
+        run: |
+          g++ -std=c++20 -O2 -IRaven_Native_Core/include -IRaven_Native_Core/tools -Icore -I01_Arena_y_Cerebro -o build_ci/disc_ci.exe Raven_Native_Core/tools/raven_autonomous_discovery_v2.cpp -lws2_32 -lwinhttp -lbcrypt -lcrypt32 -lpsapi
+          ./build_ci/disc_ci.exe --self-test
+          if ($LASTEXITCODE -ne 0) { throw "Discovery self-test red-team gate failed!" }
+          Write-Host "DISCOVERY_SELFTEST_CI=PASS"
+
+      - name: C++20 syntax-check Autocode TCB, Vault Reader, Inference Kernel & HTTP Server
+        run: |
+          $targets = @(
+            "Raven_Native_Core/tools/test_raven_autocode_bench.cpp",
+            "06_Data_Engine/raven_vault_reader_cli.cpp",
+            "core/raven_inference_kernel.cpp",
+            "server/agente_raven_server.cpp"
+          )
+          foreach ($t in $targets) {
+            g++ -std=c++20 -fsyntax-only -IRaven_Native_Core/include -IRaven_Native_Core/tools -Icore -I01_Arena_y_Cerebro $t
+            if ($LASTEXITCODE -ne 0) { throw "Syntax check failed: $t" }
+            Write-Host "SYNTAX_OK: $t"
+          }

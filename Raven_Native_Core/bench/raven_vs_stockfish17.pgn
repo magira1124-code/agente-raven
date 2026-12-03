@@ -1,0 +1,51 @@
+[Event "Torneo Cientifico Raven vs Stockfish 17"]
+[Site "Nirven Sovereign Lab"]
+[Date "2026.10.26"]
+[Round "1"]
+[White "Raven Sovereign Dual-NNUE"]
+[Black "Stockfish 17 Oficial (Modo Rápido 50 ms/jugada)"]
+[Result "1/2-1/2"]
+[TimeControl "Control de Tiempo Simétrico: 50 ms/jugada"]
+[Termination "Tablas FIDE (Limite de 220 plies)"]
+
+1. c2c4 e7e5 2. b1c3 g8f6 3. g1f3 b8c6 4. g2g3 d7d5 5. c4d5 f6d5 6. f1g2 f8c5 
+7. f3e5 d5c3 8. g2c6 b7c6 9. d2c3 d8d1 10. e1d1 c5f2 11. h1f1 f7f6 12. f1f2 f6e5 
+13. c3c4 h8f8 14. f2f8 e8f8 15. c1d2 c8g4 16. d2a5 a8b8 17. b2b3 b8c8 18. d1d2 f8e7 
+19. d2e3 h7h5 20. a5b4 e7d7 21. b4c5 a7a6 22. c5b4 d7e6 23. b4a5 g4h3 24. a1h1 h3g2 
+25. h1g1 g2h3 26. g1e1 g7g6 27. e1b1 e6d7 28. b1d1 d7e7 29. d1d2 e7e6 30. d2d3 h3f5 
+31. d3c3 c8d8 32. a5c7 d8d7 33. c7b6 d7d1 34. b3b4 d1h1 35. c3a3 h1h2 36. a3a6 f5g4 
+37. b6c7 e6f5 38. a6c6 h2e2 39. e3d3 e2g2 40. b4b5 g2g3 41. d3d2 g3g2 42. d2d3 g2g3 
+43. d3d2 g3g2 44. d2d3 e5e4 45. d3d4 g2d2 46. d4c3 d2d3 47. c3c2 g4d1 48. c2b2 e4e3 
+49. c6c5 f5g4 50. c5c6 d1f3 51. c6g6 g4f5 52. g6g7 e3e2 53. c7a5 f3e4 54. g7f7 f5g4 
+55. f7f2 d3e3 56. a5e1 e4f3 57. f2h2 e3d3 58. b5b6 d3d6 59. c4c5 d6d1 60. b6b7 f3b7 
+61. h2e2 d1d5 62. c5c6 b7c6 63. e2e6 c6b5 64. a2a3 g4f3 65. e6b6 b5d7 66. b6f6 f3e2 
+67. e1h4 e2d2 68. f6f3 d7e6 69. b2a1 d2c2 70. f3f2 c2c3 71. f2f3 c3c4 72. f3f4 c4d3 
+73. f4f2 d5e5 74. f2f4 e5e2 75. f4b4 d3c3 76. h4f6 c3c2 77. b4b2 c2d3 78. b2e2 d3e2 
+79. a3a4 e6d7 80. a4a5 e2d3 81. a5a6 d7c8 82. a6a7 c8b7 83. a1b1 d3c4 84. b1a2 b7c6 
+85. a7a8q c6a8 86. f6e5 c4d5 87. e5b8 d5e4 88. a2b3 a8d5 89. b3c3 d5c6 90. b8d6 h5h4 
+91. d6h2 e4e3 92. h2g1 e3f4 93. g1h2 f4e3 94. h2g1 e3e2 95. g1h2 c6d7 96. c3b2 e2d3 
+97. h2d6 d7b5 98. d6h2 b5c6 99. h2c7 c6e4 100. c7h2 e4c6 101. h2c7 c6b7 102. b2a3 d3c3 
+103. c7f4 b7f3 104. f4h2 h4h3 105. a3a4 f3g4 106. a4a5 g4e6 107. a5b6 c3d2 108. h2f4 d2e2 
+109. b6c5 e6g4 110. f4b8 e2f3 1/2-1/2
+
+[Event "Torneo Cientifico Raven vs Stockfish 17"]
+[Site "Nirven Sovereign Lab"]
+[Date "2026.10.26"]
+[Round "2"]
+[White "Stockfish 17 Oficial (Modo Rápido 50 ms/jugada)"]
+[Black "Raven Sovereign Dual-NNUE"]
+[Result "1-0"]
+[TimeControl "Control de Tiempo Simétrico: 50 ms/jugada"]
+[Termination "Jaque Mate"]
+
+1. e2e4 e7e5 2. b1c3 g8f6 3. g1f3 b8c6 4. f1d3 a7a6 5. c3d5 d7d6 6. e1g1 g7g6 
+7. c2c3 f6d5 8. e4d5 c6e7 9. d3c4 h7h6 10. f1e1 f8g7 11. d2d4 b7b5 12. c4b3 e5d4 
+13. f3d4 e8g8 14. d1d3 c8d7 15. c1d2 f8e8 16. e1e2 e7f5 17. e2e8 d8e8 18. a1e1 e8d8 
+19. d4e6 d8h4 20. e6c7 a8a7 21. e1e4 h4f6 22. c7e8 d7e8 23. e4e8 g8h7 24. d3f3 b5b4 
+25. g1f1 a7e7 26. e8e7 f6e7 27. b3c2 e7e5 28. c2f5 e5h2 29. f5d3 a6a5 30. c3b4 h7g8 
+31. g2g4 g7d4 32. d2f4 h2h4 33. b4a5 d4c5 34. f1g2 c5d4 35. f4h2 d4b2 36. a5a6 b2d4 
+37. h2d6 h4g5 38. f3e4 g5f6 39. d6g3 d4a7 40. e4e8 g8h7 41. e8e5 f6d8 42. d3e4 d8d7 
+43. e5f6 h7g8 44. e4f3 h6h5 45. g3e5 g8f8 46. f6h8 f8e7 47. h8f6 e7f8 48. f6h8 f8e7 
+49. e5f6 e7d6 50. h8f8 d6c7 51. f6e5 c7b6 52. f8b4 d7b5 53. b4d6 b6a5 54. d6a3 a5b6 
+55. a3d6 b6a5 56. e5c3 a5a4 57. f3d1 b5b3 58. d6b4 1-0
+

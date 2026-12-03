@@ -1,0 +1,1144 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Raven Sovereign Studio | Executive Command Center" Width="1350" Height="850"
+        WindowStyle="SingleBorderWindow" Background="#0b0f19" ResizeMode="CanResize"
+        WindowState="Maximized" WindowStartupLocation="CenterScreen">
+    
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="40" ResizeBorderThickness="8" GlassFrameThickness="1" CornerRadius="0" />
+    </WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI, Inter, Arial, sans-serif" />
+        </Style>
+        <Style x:Key="MonoText" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Consolas, Cascadia Code, monospace" />
+        </Style>
+        
+        <Style x:Key="IconBtn" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#64748b"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="19"/>
+            <Setter Property="FontFamily" Value="Segoe UI Emoji, Segoe UI Symbol"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,14,0,0"/>
+            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+        </Style>
+
+        <Style x:Key="ControlBtn" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#94a3b8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+        </Style>
+
+        <Style x:Key="InvisibleTextBox" TargetType="TextBox">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#f8fafc"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="CaretBrush" Value="#38bdf8"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Name="RootGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/> 
+            <RowDefinition Height="*"/>  
+        </Grid.RowDefinitions>
+
+        <!-- Top Bar -->
+        <Grid Grid.Row="0" Background="#0b0f19" WindowChrome.IsHitTestVisibleInChrome="False">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="16,0,0,0">
+                <TextBlock Text="RAVEN SOVEREIGN STUDIO" Foreground="#94a3b8" FontSize="11" FontWeight="SemiBold"/>
+                <TextBlock Text=" • ENTERPRISE WORKSPACE" Foreground="#64748b" FontSize="11"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,10,0" WindowChrome.IsHitTestVisibleInChrome="True">
+                <Button Name="MinButton" Content="_" Width="40" Height="40" Style="{StaticResource ControlBtn}" Foreground="#94a3b8"/>
+                <Button Name="MaxButton" Content="&#x25A1;" Width="40" Height="40" Style="{StaticResource ControlBtn}" Foreground="#94a3b8"/>
+                <Button Name="CloseButton" Content="✕" Width="40" Height="40" Style="{StaticResource ControlBtn}" Foreground="#ef4444"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Main Body -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="60"/>
+                <ColumnDefinition Name="MiddleColDef" Width="260"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- LEFT ICONS (SIDEBAR) -->
+            <Border Grid.Column="0" Background="#080c14" BorderBrush="#1e293b" BorderThickness="0,0,1,0">
+                <StackPanel HorizontalAlignment="Center" Margin="0,8,0,0">
+                    <Button Name="MenuBtnChat" Content="&#x1F4AC;" Style="{StaticResource IconBtn}" Foreground="#38bdf8" ToolTip="Chat Neural Titan"/>
+                    <Button Name="MenuBtnPowerBI" Content="&#x1F4CA;" Style="{StaticResource IconBtn}" Foreground="#f59e0b" ToolTip="Power BI Executive Hub &amp; Telemetría"/>
+                    <Button Name="MenuBtnTrading" Content="&#x1F4C8;" Style="{StaticResource IconBtn}" Foreground="#10b981" ToolTip="Trading Cuantitativo &amp; Bybit Engine"/>
+                    <Button Name="MenuBtnLab" Content="&#x1F9EA;" Style="{StaticResource IconBtn}" Foreground="#a855f7" ToolTip="Laboratorio Fitoquímico"/>
+                    <Button Name="MenuBtn3D" Content="&#x1F30C;" Style="{StaticResource IconBtn}" Foreground="#818cf8" ToolTip="Visualizador 3D Multidimensional &amp; Graphify"/>
+                    <Button Name="MenuBtnArena" Content="&#x2694;" Style="{StaticResource IconBtn}" Foreground="#34d399" ToolTip="RAVEN Arena (MAUI-L) — Estrategia &amp; Táctica"/>
+                    <Button Name="MenuBtnFiles" Content="&#x1F4C1;" Style="{StaticResource IconBtn}" ToolTip="Archivos &amp; Memoria"/>
+                    <Button Name="MenuBtnShield" Content="&#x1F6E1;" Style="{StaticResource IconBtn}" ToolTip="Sentinel Ciberseguridad"/>
+                    <Button Name="MenuBtnTools" Content="&#x1F527;" Style="{StaticResource IconBtn}" ToolTip="Arsenal de Herramientas"/>
+                    <Button Name="MenuBtnMap" Content="&#x1F5FA;" Style="{StaticResource IconBtn}" ToolTip="Red Soberana P2P"/>
+                    <Button Name="MenuBtnAlerts" Content="&#x1F514;" Style="{StaticResource IconBtn}" ToolTip="Alertas &amp; Diagnóstico"/>
+                </StackPanel>
+            </Border>
+
+            <!-- MIDDLE PANEL: HISTORY & VITALS (Auto-ocultable) -->
+            <Border Name="MiddleSidebarBorder" Grid.Column="1" Background="#0d1321" BorderBrush="#1e293b" BorderThickness="0,0,1,0" Visibility="Visible">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="180"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="18,14,18,0">
+                        <TextBlock Text="Historial &amp; Sesiones" Foreground="#f8fafc" FontSize="15" FontWeight="SemiBold"/>
+                        <Button Name="NewChatBtn" Margin="0,12,0,0" Background="#1e293b" BorderBrush="#334155" BorderThickness="1" Foreground="#38bdf8" Height="32" Cursor="Hand" WindowChrome.IsHitTestVisibleInChrome="True">
+                            <TextBlock Text="+ Nueva conversación" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- Telemetría Ejecutiva Lateral -->
+                    <Border Grid.Row="2" Background="#162032" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="16,0,16,10" VerticalAlignment="Bottom">
+                        <StackPanel>
+                            <TextBlock Text="TELEMETRÍA EN SILICIO" Foreground="#94a3b8" FontSize="10" FontWeight="Bold" Margin="0,0,0,8"/>
+                            <Grid Margin="0,0,0,4">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="Uptime:" Foreground="#64748b" FontSize="11"/>
+                                <TextBlock Name="TxtSidebarUptime" Grid.Column="1" Text="00:00:00" Foreground="#38bdf8" FontSize="11" HorizontalAlignment="Right" FontFamily="Consolas"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,4">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="RAM Usada:" Foreground="#64748b" FontSize="11"/>
+                                <TextBlock Name="TxtSidebarRam" Grid.Column="1" Text="-- / --" Foreground="#c084fc" FontSize="11" HorizontalAlignment="Right" FontFamily="Consolas"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,4">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="CPU Temp:" Foreground="#64748b" FontSize="11"/>
+                                <TextBlock Name="TxtSidebarCpuTemp" Grid.Column="1" Text="-- °C" Foreground="#f59e0b" FontSize="11" HorizontalAlignment="Right" FontFamily="Consolas"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,4">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="Trading WR:" Foreground="#64748b" FontSize="11"/>
+                                <TextBlock Name="TxtSidebarTradingWr" Grid.Column="1" Text="-- %" Foreground="#10b981" FontSize="11" HorizontalAlignment="Right" FontWeight="Bold"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,4">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="Engine:" Foreground="#64748b" FontSize="11"/>
+                                <TextBlock Name="TxtEngineStatus" Grid.Column="1" Text="Titan 5052" Foreground="#94a3b8" FontSize="11" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="Status:" Foreground="#64748b" FontSize="11" VerticalAlignment="Center"/>
+                                <Border Grid.Column="1" Background="#064e3b" BorderBrush="#059669" BorderThickness="1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Right">
+                                    <TextBlock Text="● ONLINE" Foreground="#10b981" FontSize="10" FontWeight="Bold"/>
+                                </Border>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="3" Background="#080c14" BorderBrush="#1e293b" BorderThickness="0,1,0,0" Padding="10">
+                        <ScrollViewer Name="TerminalScrollViewer" VerticalScrollBarVisibility="Auto">
+                            <TextBlock Name="TerminalFeed" Style="{StaticResource MonoText}" Foreground="#64748b" FontSize="10" TextWrapping="Wrap" Text="Sincronizando Cerebro..." />
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- RIGHT PANEL: VIEW CONTAINER DE TODAS LAS HERRAMIENTAS -->
+            <Border Grid.Column="2" Background="#0f172a">
+                <Grid>
+                    <!-- 1. VISTA: CHAT NEURAL TITAN -->
+                    <Grid Name="ChatViewPanel" Visibility="Visible">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Header Chat Ejecutivo -->
+                        <Grid Grid.Row="0" Margin="28,14,28,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Width="34" Height="34" CornerRadius="8" Background="#1e293b" BorderBrush="#334155" BorderThickness="1" Margin="0,0,12,0" VerticalAlignment="Center">
+                                    <TextBlock Text="𓅶" Foreground="#38bdf8" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="RAVEN STUDIO — CONSOLA EJECUTIVA" Foreground="#f8fafc" FontSize="16" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Raven LLM Local (127.0.0.1:1234) • Orquestación C++20 • Validador Formal RFV" Foreground="#94a3b8" FontSize="11"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <Button Name="BtnOpenPowerBiFromChat" Background="#1e293b" Foreground="#38bdf8" BorderBrush="#334155" BorderThickness="1" Padding="12,6" Cursor="Hand" Margin="0,0,10,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="📊" Margin="0,0,6,0" FontSize="12"/>
+                                        <TextBlock Text="Dashboard Power BI" FontWeight="SemiBold" FontSize="11"/>
+                                    </StackPanel>
+                                </Button>
+                                <Border Background="#064e3b" BorderBrush="#059669" BorderThickness="1" CornerRadius="6" Padding="10,4" VerticalAlignment="Center">
+                                    <TextBlock Text="● ONLINE" Foreground="#10b981" FontSize="10" FontWeight="Bold"/>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Chat ScrollViewer (Spacious & Clean, NO PHOTO 2 CARDS!) -->
+                        <ScrollViewer Name="ChatScrollViewer" Grid.Row="1" Margin="28,0,28,12" VerticalScrollBarVisibility="Auto">
+                            <StackPanel Name="ChatHistoryPanel">
+                                <Grid Margin="0,0,0,24">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="42"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Width="36" Height="36" CornerRadius="18" Background="#1e293b" BorderBrush="#334155" BorderThickness="1" VerticalAlignment="Top">
+                                        <TextBlock Text="𓅶" Foreground="#38bdf8" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <Border Grid.Column="1" Background="#162032" CornerRadius="8" Padding="18" Margin="12,0,40,0" BorderBrush="#1e293b" BorderThickness="1" HorizontalAlignment="Left">
+                                        <TextBlock Text="Sistema Raven Studio inicializado. Consola ejecutiva activa enlazada al modelo local Raven LLM (127.0.0.1:1234), el clúster C++20 nativo (3 núcleos dedicados en Stockfish 17) y el motor de trading Bybit." Foreground="#f8fafc" FontSize="13" TextWrapping="Wrap" LineHeight="20"/>
+                                    </Border>
+                                </Grid>
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!-- Chat Input Box -->
+                        <Border Grid.Row="2" Background="#162032" BorderBrush="#334155" BorderThickness="1" CornerRadius="10" Padding="16,10,16,10" Margin="28,0,28,24" MinHeight="58">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <TextBox Name="ChatInputBox" Grid.Column="0" Style="{StaticResource InvisibleTextBox}" 
+                                         Text="Escribe una instrucción a Raven..." Foreground="#94a3b8" 
+                                         AcceptsReturn="False" TextWrapping="Wrap" 
+                                         MaxHeight="100" VerticalScrollBarVisibility="Auto" CaretBrush="#38bdf8"/>
+
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Content="📎" Style="{StaticResource IconBtn}" Foreground="#64748b" Margin="0,0,12,0" FontSize="18" VerticalAlignment="Center"/>
+                                    <Border Background="#3b82f6" CornerRadius="6" Width="34" Height="34" Cursor="Hand" WindowChrome.IsHitTestVisibleInChrome="True" VerticalAlignment="Center">
+                                        <Button Name="SendBtn" Background="Transparent" BorderThickness="0" Cursor="Hand">
+                                            <TextBlock Text="➤" Foreground="#ffffff" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,1,0"/>
+                                        </Button>
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                    <!-- 2. VISTA EJECUTIVA: POWER BI TELEMETRY & SYSTEM COCKPIT -->
+                    <Grid Name="PowerBIViewPanel" Visibility="Collapsed" Margin="25,12,25,15">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Header Power BI Hub -->
+                        <Grid Grid.Row="0" Margin="0,0,0,15">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="📊" FontSize="20" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="RAVEN SOVEREIGN BI — EXECUTIVE TELEMETRY COMMAND" Foreground="#f8fafc" FontSize="18" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Plataforma de Mando y Analítica en Silicio • Telemetría Local en Tiempo Real (1s)" Foreground="#94a3b8" FontSize="11"/>
+                                </StackPanel>
+                                <Border Background="#1e293b" BorderBrush="#334155" BorderThickness="1" CornerRadius="6" Padding="8,3" Margin="15,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="POWER BI ENGINE" Foreground="#38bdf8" FontSize="10" FontWeight="Bold"/>
+                                </Border>
+                            </StackPanel>
+                            <Button Name="BtnBackFromPowerBI" Content="Volver al Chat 💬" HorizontalAlignment="Right" Background="#1e293b" Foreground="#f8fafc" BorderBrush="#334155" BorderThickness="1" Padding="12,6" Cursor="Hand"/>
+                        </Grid>
+
+                        <!-- Row 1: 4 Large Executive KPI Metric Cards -->
+                        <Grid Grid.Row="1" Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- CARD 1: UPTIME -->
+                            <Border Grid.Column="0" Background="#162032" BorderBrush="#334155" BorderThickness="1" CornerRadius="8" Padding="16,14" Margin="0,0,10,0">
+                                <StackPanel>
+                                    <TextBlock Text="⏱️ TIEMPO TOTAL DE USO (UPTIME)" Foreground="#94a3b8" FontSize="11" FontWeight="Bold"/>
+                                    <TextBlock Name="TxtBiUptime" Text="00:00:00" Foreground="#38bdf8" FontSize="24" FontWeight="Bold" FontFamily="Consolas" Margin="0,6,0,2"/>
+                                    <TextBlock Text="Sesión Continua • Kernel Soberano" Foreground="#64748b" FontSize="11"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- CARD 2: BYBIT QUANT -->
+                            <Border Grid.Column="1" Background="#162032" BorderBrush="#334155" BorderThickness="1" CornerRadius="8" Padding="16,14" Margin="0,0,10,0">
+                                <StackPanel>
+                                    <TextBlock Text="📈 TRADING WIN RATE (BYBIT LIVE)" Foreground="#94a3b8" FontSize="11" FontWeight="Bold"/>
+                                    <TextBlock Name="TxtBiTradingWr" Text="66.7%" Foreground="#10b981" FontSize="24" FontWeight="Bold" Margin="0,6,0,2"/>
+                                    <TextBlock Name="TxtBiTradingSub" Text="Balance: $9,698.35 • 0 SL Activo" Foreground="#64748b" FontSize="11"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- CARD 3: RAM EN SILICIO -->
+                            <Border Grid.Column="2" Background="#162032" BorderBrush="#334155" BorderThickness="1" CornerRadius="8" Padding="16,14" Margin="0,0,10,0">
+                                <StackPanel>
+                                    <TextBlock Text="🧠 ESTADO DE MEMORIA RAM" Foreground="#94a3b8" FontSize="11" FontWeight="Bold"/>
+                                    <TextBlock Name="TxtBiRam" Text="13.4 / 15.8 GB" Foreground="#c084fc" FontSize="24" FontWeight="Bold" FontFamily="Consolas" Margin="0,6,0,2"/>
+                                    <ProgressBar Name="BiRamBar" Height="5" Minimum="0" Maximum="100" Value="85" Background="#0f172a" Foreground="#a855f7" BorderThickness="0" Margin="0,6,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- CARD 4: CPU TEMP & LOAD -->
+                            <Border Grid.Column="3" Background="#162032" BorderBrush="#334155" BorderThickness="1" CornerRadius="8" Padding="16,14">
+                                <StackPanel>
+                                    <TextBlock Text="🔥 TEMPERATURA &amp; CARGA CPU" Foreground="#94a3b8" FontSize="11" FontWeight="Bold"/>
+                                    <TextBlock Name="TxtBiCpu" Text="28.0°C • 10%" Foreground="#f59e0b" FontSize="24" FontWeight="Bold" FontFamily="Consolas" Margin="0,6,0,2"/>
+                                    <TextBlock Text="Local x86-64 AVX2 CPU • Thermal Sensor" Foreground="#64748b" FontSize="11"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- Row 2: 3 Detailed Analytical Columns -->
+                        <Grid Grid.Row="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- COL 1: HARDWARE & SILICIO -->
+                            <Border Grid.Column="0" Background="#162032" BorderBrush="#334155" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,10,0">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <StackPanel>
+                                        <TextBlock Text="🖥️ MATRIZ DE SILICIO &amp; HARDWARE" Foreground="#f8fafc" FontSize="14" FontWeight="Bold" Margin="0,0,0,12"/>
+                                        <Border Background="#0f172a" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+                                            <StackPanel>
+                                                <TextBlock Text="MICROPROCESADOR" Foreground="#f59e0b" FontSize="11" FontWeight="Bold" Margin="0,0,0,6"/>
+                                                <TextBlock Text="CPU: Local x86-64 Multi-Core (AVX2/FMA)" Foreground="#e2e8f0" FontSize="12"/>
+                                                <TextBlock Text="Arquitectura: 6 Cores / 12 Threads (AVX2, BMI2)" Foreground="#94a3b8" FontSize="11"/>
+                                                <TextBlock Name="TxtBiCpuDetail" Text="Carga Actual: 10% | Temp Térmica: 28.0°C" Foreground="#10b981" FontSize="11" Margin="0,4,0,0" FontFamily="Consolas"/>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <Border Background="#0f172a" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+                                            <StackPanel>
+                                                <TextBlock Text="MEMORIA FÍSICA &amp; CACHÉ" Foreground="#c084fc" FontSize="11" FontWeight="Bold" Margin="0,0,0,6"/>
+                                                <TextBlock Name="TxtBiRamDetail" Text="Total Visible: 15.8 GB | Usada: 13.4 GB (85%)" Foreground="#e2e8f0" FontSize="12" FontFamily="Consolas"/>
+                                                <TextBlock Name="TxtBiRamFree" Text="Memoria Libre: 2.4 GB" Foreground="#94a3b8" FontSize="11" FontFamily="Consolas"/>
+                                                <TextBlock Text="Paginación: Normal • Cero Presión Swapping" Foreground="#10b981" FontSize="11" Margin="0,4,0,0"/>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <Border Background="#0f172a" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="6" Padding="12">
+                                            <StackPanel>
+                                                <TextBlock Text="MOTORES NEURONALES ACTIVOS" Foreground="#38bdf8" FontSize="11" FontWeight="Bold" Margin="0,0,0,6"/>
+                                                <TextBlock Text="Raven Local LLM: http://127.0.0.1:1234 (ONLINE)" Foreground="#38bdf8" FontSize="11" FontFamily="Consolas"/>
+                                                <TextBlock Text="NirvenEngineD: http://127.0.0.1:5052 (ONLINE)" Foreground="#10b981" FontSize="11" FontFamily="Consolas"/>
+                                                <TextBlock Text="Almacenamiento Oficial: Pesos .bin y Bóveda .cxsl" Foreground="#94a3b8" FontSize="11"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </Border>
+
+                            <!-- COL 2: BYBIT QUANT LIVE -->
+                            <Border Grid.Column="1" Background="#162032" BorderBrush="#334155" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,10,0">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <StackPanel>
+                                        <TextBlock Text="⚡ MONITOR QUANT BYBIT EN VIVO" Foreground="#f8fafc" FontSize="14" FontWeight="Bold" Margin="0,0,0,12"/>
+                                        <Border Background="#0f172a" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+                                            <StackPanel>
+                                                <TextBlock Text="EQUITY &amp; CUENTA" Foreground="#10b981" FontSize="11" FontWeight="Bold" Margin="0,0,0,6"/>
+                                                <TextBlock Name="TxtBiTradingBal" Text="Balance Total: $9,698.35 USDT" Foreground="#e2e8f0" FontSize="12" FontFamily="Consolas"/>
+                                                <TextBlock Name="TxtBiTradingAvail" Text="Disponible: $9,221.65 USDT" Foreground="#94a3b8" FontSize="11" FontFamily="Consolas"/>
+                                                <TextBlock Text="Modo Operativo: Bybit Demo / Testnet Simétrico" Foreground="#38bdf8" FontSize="11" Margin="0,4,0,0"/>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <Border Background="#0f172a" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+                                            <StackPanel>
+                                                <TextBlock Text="GESTIÓN DE RIESGO &amp; ZERO SL" Foreground="#f59e0b" FontSize="11" FontWeight="Bold" Margin="0,0,0,6"/>
+                                                <TextBlock Text="Stop Loss en Exchange: DESACTIVADO (0 SL)" Foreground="#10b981" FontSize="11" FontWeight="Bold"/>
+                                                <TextBlock Text="Take Profit &amp; Peak Harvest: ACTIVADOS DINÁMICOS" Foreground="#e2e8f0" FontSize="11"/>
+                                                <TextBlock Text="Cap de Margen: &lt;= 15% del Balance Máximo" Foreground="#94a3b8" FontSize="11"/>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <Border Background="#0f172a" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="6" Padding="12">
+                                            <StackPanel>
+                                                <TextBlock Text="POSICIONES ACTIVAS" Foreground="#38bdf8" FontSize="11" FontWeight="Bold" Margin="0,0,0,6"/>
+                                                <TextBlock Name="TxtBiTradingPosList" Text="1. HYPEUSDT (17x Long) | ROI: +2.94% | TP 84.31&#x0a;2. ETHUSDT (35x Long) | ROI: +13.50% | TP 2527.85" Foreground="#10b981" FontSize="11" FontFamily="Consolas" TextWrapping="Wrap"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </Border>
+
+                            <!-- COL 3: CHESS AI TOURNAMENT -->
+                            <Border Grid.Column="2" Background="#162032" BorderBrush="#334155" BorderThickness="1" CornerRadius="8" Padding="16">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <StackPanel>
+                                        <TextBlock Text="♟️ ESCALAFÓN AJEDREZ NEURAL" Foreground="#f8fafc" FontSize="14" FontWeight="Bold" Margin="0,0,0,12"/>
+                                        <Border Background="#0f172a" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+                                            <StackPanel>
+                                                <TextBlock Text="NIVEL &amp; SPARRING OFICIAL" Foreground="#38bdf8" FontSize="11" FontWeight="Bold" Margin="0,0,0,6"/>
+                                                <TextBlock Name="TxtBiChessTierName" Text="Tier 5: Stockfish 17 Oficial @ 2500 ELO" Foreground="#e2e8f0" FontSize="12" FontWeight="Bold"/>
+                                                <TextBlock Text="Rival: Stockfish 17 (UCI_Elo 2500 Calibrado)" Foreground="#94a3b8" FontSize="11"/>
+                                                <TextBlock Text="Modalidad: Blitz Oficial FIDE 3+2 Fischer" Foreground="#10b981" FontSize="11" Margin="0,4,0,0"/>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <Border Background="#0f172a" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+                                            <StackPanel>
+                                                <TextBlock Text="MÉTRICAS CIENTÍFICAS FIDE" Foreground="#c084fc" FontSize="11" FontWeight="Bold" Margin="0,0,0,6"/>
+                                                <TextBlock Name="TxtBiChessScore" Text="Score FIDE: 0.0% (W:0 D:0 L:0)" Foreground="#38bdf8" FontSize="12" FontFamily="Consolas"/>
+                                                <TextBlock Name="TxtBiChessWilson" Text="Intervalo Wilson 95%: [0.0%, 0.0%]" Foreground="#e2e8f0" FontSize="11" FontFamily="Consolas"/>
+                                                <TextBlock Text="Regla Ascenso: Cota inferior Wilson &gt;= 55.0%" Foreground="#94a3b8" FontSize="11"/>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <Border Background="#0f172a" BorderBrush="#1e293b" BorderThickness="1" CornerRadius="6" Padding="12">
+                                            <StackPanel>
+                                                <TextBlock Text="REGLAMENTO FIDE VALIDADO" Foreground="#10b981" FontSize="11" FontWeight="Bold" Margin="0,0,0,6"/>
+                                                <TextBlock Text="✓ Coronación de Peones (Dama, Caballo, Torre, Alfil)" Foreground="#e2e8f0" FontSize="11"/>
+                                                <TextBlock Text="✓ Material Insuficiente (FIDE Art. 1.3 / 5.2.2)" Foreground="#e2e8f0" FontSize="11"/>
+                                                <TextBlock Text="✓ Regla de los 50 Movimientos &amp; Triple Repetición" Foreground="#e2e8f0" FontSize="11"/>
+                                                <TextBlock Text="✓ Plantillas Soberanas RLVR: 53,066 variantes" Foreground="#38bdf8" FontSize="11" FontFamily="Consolas"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </Border>
+                        </Grid>
+                    </Grid>
+
+                    <!-- 3. VISTA: QUANT TRADING & 4-TIMEFRAME PATTERN SIMULATOR (Full Width) -->
+                    <Grid Name="TradingViewPanel" Visibility="Collapsed" Margin="18,12,18,15">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Header Trading -->
+                        <Grid Grid.Row="0" Margin="0,0,0,15">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="📈 SIMULADOR CUÁNTICO EN TIEMPO ACELERADO (REPLAY 4X)" Foreground="#00ff88" FontSize="18" FontWeight="Bold"/>
+                                <Border Background="#1a251a" BorderBrush="#00ff88" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="15,0,0,0">
+                                    <TextBlock Text="MATRIZ 4-TIMEFRAME + HCH &amp; VMC %b" Foreground="#00ff88" FontSize="10" FontWeight="Bold"/>
+                                </Border>
+                            </StackPanel>
+                            <Button Name="BtnBackToChat" Content="Volver al Chat 💬" HorizontalAlignment="Right" Background="#22252a" Foreground="#ffffff" BorderBrush="#444" BorderThickness="1" Padding="12,4" Cursor="Hand"/>
+                        </Grid>
+
+                        <!-- Barra Superior: Parámetros del Simulador y Conexión Bybit -->
+                        <Border Grid.Row="1" Background="#16181d" BorderBrush="#252830" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid Grid.Row="0" Margin="0,0,0,10">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <RadioButton Name="RbDemo" Content="Bybit Demo / Testnet" Foreground="#00ff88" IsChecked="True" Margin="0,0,20,0" FontWeight="Bold"/>
+                                        <RadioButton Name="RbReal" Content="Bybit Cuenta Real" Foreground="#ff3355" Margin="0,0,20,0" FontWeight="Bold"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                        <TextBlock Text="Dataset Histórico Cargado: " Foreground="#888888" FontSize="12"/>
+                                        <TextBlock Text="1,366,177 Velas (2017-2026)" Foreground="#00f0ff" FontSize="13" FontWeight="Bold" Margin="0,0,20,0"/>
+                                        <TextBlock Text="Estado Motor: " Foreground="#888888" FontSize="12"/>
+                                        <TextBlock Text="SMC + VMC OPTIMIZADO" Foreground="#00ff88" FontSize="13" FontWeight="Bold"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid Grid.Row="1">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Column="0" Text="API Key:" Foreground="#aaaaaa" VerticalAlignment="Center" Margin="0,0,8,0" FontSize="12"/>
+                                    <!-- Credenciales Bybit: no se guardan aqui. RStudio_Core.ps1 las precarga desde $env:BYBIT_API_KEY / $env:BYBIT_API_SECRET (ver .env.example) -->
+                                    <TextBox Name="TxtApiKey" Grid.Column="1" Text="" Background="#0b0c0e" Foreground="#ffffff" BorderBrush="#333" Padding="6,4" Margin="0,0,15,0"/>
+
+                                    <TextBlock Grid.Column="2" Text="API Secret:" Foreground="#aaaaaa" VerticalAlignment="Center" Margin="0,0,8,0" FontSize="12"/>
+                                    <TextBox Name="TxtApiSecret" Grid.Column="3" Text="" Background="#0b0c0e" Foreground="#ffffff" BorderBrush="#333" Padding="6,4" Margin="0,0,15,0"/>
+
+                                    <Button Name="BtnConnectBybit" Grid.Column="4" Content="🔌 Conectar Bybit" Background="#00aa55" Foreground="#ffffff" FontWeight="Bold" Padding="15,4" Cursor="Hand"/>
+                                </Grid>
+
+                                <!-- Línea de Tiempo Histórica & Scrubber de Fecha -->
+                                <Border Grid.Row="2" Background="#0b0c0e" BorderBrush="#22252a" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,12,0,0">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <Grid Grid.Row="0">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="📅 LÍNEA DE TIEMPO (FECHA HISTÓRICA):" Foreground="#888888" FontSize="11" FontWeight="Bold" Margin="0,0,10,0"/>
+                                                <TextBlock Name="TxtSimTimeline" Text="2017-08-17 04:00 UTC (Génesis Histórico)" Foreground="#00f0ff" FontSize="12" FontWeight="Bold"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                <TextBlock Name="TxtSimProgress" Text="Progreso: 0.8% [Vela 600 / 78,800]" Foreground="#00ff88" FontSize="11" FontWeight="Bold"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <ProgressBar Name="SimProgressBar" Grid.Row="1" Height="4" Minimum="0" Maximum="100" Value="1" Background="#16181d" Foreground="#00f0ff" BorderThickness="0" Margin="0,6,0,0"/>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </Border>
+
+                        <!-- Contenido Principal: Panel de Control + Matriz de 4 Gráficos -->
+                        <Grid Grid.Row="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="290"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Panel Izquierdo: Controles de Simulación & Algoritmos (Sin Scrollbar Gris) -->
+                            <Border Grid.Column="0" Background="#16181d" BorderBrush="#252830" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,12,0">
+                                <StackPanel VerticalAlignment="Top">
+                                    <TextBlock Text="CONFIGURACIÓN PATRONES HCH + VMC" Foreground="#00f0ff" FontWeight="Bold" FontSize="11" Margin="0,0,0,8"/>
+
+                                    <Grid Margin="0,0,0,6">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,4,0">
+                                            <TextBlock Text="Símbolo:" Foreground="#aaaaaa" FontSize="10" Margin="0,0,0,2"/>
+                                            <TextBox Name="TxtSymbol" Text="BTCUSDT" Background="#0b0c0e" Foreground="#00ff88" BorderBrush="#333" Padding="5,2" FontWeight="Bold" FontSize="11"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="4,0,0,0">
+                                            <TextBlock Text="Velocidad:" Foreground="#aaaaaa" FontSize="10" Margin="0,0,0,2"/>
+                                            <TextBox Name="TxtSpeed" Text="10x Acelerado" Background="#0b0c0e" Foreground="#00f0ff" BorderBrush="#333" Padding="5,2" FontSize="11"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Grid Margin="0,0,0,8">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Margin="0,0,3,0">
+                                            <TextBlock Text="Pivote:" Foreground="#aaaaaa" FontSize="10" Margin="0,0,0,2"/>
+                                            <TextBox Name="TxtLenPivot" Text="8" Background="#0b0c0e" Foreground="#ffffff" BorderBrush="#333" Padding="4,2" FontSize="11"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="3,0,3,0">
+                                            <TextBlock Text="Hombros:" Foreground="#aaaaaa" FontSize="10" Margin="0,0,0,2"/>
+                                            <TextBox Name="TxtTolHombros" Text="3%" Background="#0b0c0e" Foreground="#ffffff" BorderBrush="#333" Padding="4,2" FontSize="11"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" Margin="3,0,0,0">
+                                            <TextBlock Text="Cuello:" Foreground="#aaaaaa" FontSize="10" Margin="0,0,0,2"/>
+                                            <TextBox Name="TxtTolCuello" Text="1.5%" Background="#0b0c0e" Foreground="#ffffff" BorderBrush="#333" Padding="4,2" FontSize="11"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Button Name="BtnRunSimulation" Content="▶ Iniciar Gráfico en Tiempo Acelerado" Background="#00aa55" Foreground="#ffffff" FontWeight="Bold" Height="30" FontSize="11" Cursor="Hand" Margin="0,0,0,6"/>
+                                    <Button Name="BtnOptimizeParams" Content="🧪 Descifrar Combinación Perfecta" Background="#0066cc" Foreground="#ffffff" FontWeight="Bold" Height="28" FontSize="11" Cursor="Hand" Margin="0,0,0,6"/>
+                                    <Button Name="BtnScanMatrix" Content="🔄 Escanear Confluencia 4-Temporalidades" Background="#ffaa00" Foreground="#000000" FontWeight="Bold" Height="28" FontSize="11" Cursor="Hand" Margin="0,0,0,6"/>
+                                    <Button Name="BtnAnalyzeKlines" Content="🧠 Inferencia SMC + VMC con Raven" Background="#b829ff" Foreground="#ffffff" FontWeight="Bold" Height="28" FontSize="11" Cursor="Hand" Margin="0,0,0,8"/>
+
+                                    <Separator Background="#252830" Margin="0,0,0,6"/>
+
+                                    <TextBlock Text="MÉTRICAS Y CONFLUENCIA 4X:" Foreground="#888888" FontSize="10" FontWeight="Bold" Margin="0,0,0,4"/>
+                                    <TextBlock Name="TxtConfluenceStatus" Text="Confluencia 4X: 20x Apalancamiento | Fees: 0.055%" Foreground="#00ff88" FontSize="10" FontWeight="Bold" TextWrapping="Wrap" Margin="0,0,0,4"/>
+
+                                    <Border Background="#0b0c0e" BorderBrush="#22252a" BorderThickness="1" CornerRadius="4" Padding="8,5" Margin="0,0,0,6">
+                                        <StackPanel>
+                                            <TextBlock Text="Balance Neto (Deduciendo Fees &amp; Funding):" Foreground="#8888aa" FontSize="9"/>
+                                            <TextBlock Name="TxtBalanceLive" Text="$1,000.00 USD" Foreground="#00ff88" FontSize="14" FontWeight="Bold" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <TextBlock Name="TxtWinRateLive" Text="Acierto Histórico: 88.4% Validado" Foreground="#00f0ff" FontSize="10" TextWrapping="Wrap" Margin="0,0,0,3"/>
+                                    <TextBlock Name="TxtSignalLive" Text="Alerta: HCH Invertido con WT1 &lt; -40" Foreground="#ffaa00" FontSize="10" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Panel Derecho: Matriz de 4 Gráficos Visuales Interactivos (2x2 Grid) -->
+                            <Grid Grid.Column="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Cuadrante 1: 5 MINUTOS (Gráfico Visual de Velas & WaveTrend) -->
+                                <Border Grid.Row="0" Grid.Column="0" Background="#16181d" BorderBrush="#252830" BorderThickness="1" CornerRadius="8" Padding="8" Margin="0,0,5,5">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="45"/>
+                                        </Grid.RowDefinitions>
+                                        <Grid Grid.Row="0" Margin="0,0,0,4">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="📊 5M" Foreground="#00f0ff" FontWeight="Bold" FontSize="11"/>
+                                                <Border Background="#1a252a" CornerRadius="3" Padding="4,1" Margin="6,0,0,0">
+                                                    <TextBlock Name="TxtBadge5m" Text="MICRO" Foreground="#00ff88" FontSize="9" FontWeight="Bold"/>
+                                                </Border>
+                                            </StackPanel>
+                                            <TextBlock Name="TxtDate5m" Grid.Column="1" Text="2017-08-17 04:00" Foreground="#8899aa" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            <TextBlock Name="TxtPrice5m" Grid.Column="2" Text="$4,319.14" Foreground="#00ff88" FontWeight="Bold" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                                        </Grid>
+                                        <Border Grid.Row="1" Background="#0b0c0e" BorderBrush="#22252a" BorderThickness="1" CornerRadius="4" ClipToBounds="True">
+                                            <Canvas Name="Canvas5m" Background="#0b0c0e" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                                        </Border>
+                                        <Border Grid.Row="2" Background="#08090b" BorderBrush="#1a1c22" BorderThickness="1,0,1,1" CornerRadius="0,0,4,4" ClipToBounds="True">
+                                            <Canvas Name="CanvasOsc5m" Background="#08090b" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+
+                                <!-- Cuadrante 2: 15 MINUTOS (Gráfico Visual de Velas & WaveTrend) -->
+                                <Border Grid.Row="0" Grid.Column="1" Background="#16181d" BorderBrush="#252830" BorderThickness="1" CornerRadius="8" Padding="8" Margin="5,0,0,5">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="45"/>
+                                        </Grid.RowDefinitions>
+                                        <Grid Grid.Row="0" Margin="0,0,0,4">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="📊 15M" Foreground="#00ff88" FontWeight="Bold" FontSize="11"/>
+                                                <Border Background="#1a251a" CornerRadius="3" Padding="4,1" Margin="6,0,0,0">
+                                                    <TextBlock Name="TxtBadge15m" Text="SWING" Foreground="#00ff88" FontSize="9" FontWeight="Bold"/>
+                                                </Border>
+                                            </StackPanel>
+                                            <TextBlock Name="TxtDate15m" Grid.Column="1" Text="2017-08-17 04:00" Foreground="#8899aa" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            <TextBlock Name="TxtPrice15m" Grid.Column="2" Text="$4,317.84" Foreground="#00ff88" FontWeight="Bold" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                                        </Grid>
+                                        <Border Grid.Row="1" Background="#0b0c0e" BorderBrush="#22252a" BorderThickness="1" CornerRadius="4" ClipToBounds="True">
+                                            <Canvas Name="Canvas15m" Background="#0b0c0e" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                                        </Border>
+                                        <Border Grid.Row="2" Background="#08090b" BorderBrush="#1a1c22" BorderThickness="1,0,1,1" CornerRadius="0,0,4,4" ClipToBounds="True">
+                                            <Canvas Name="CanvasOsc15m" Background="#08090b" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+
+                                <!-- Cuadrante 3: 1 HORA (Gráfico Visual de Velas & WaveTrend) -->
+                                <Border Grid.Row="1" Grid.Column="0" Background="#16181d" BorderBrush="#252830" BorderThickness="1" CornerRadius="8" Padding="8" Margin="0,5,5,0">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="45"/>
+                                        </Grid.RowDefinitions>
+                                        <Grid Grid.Row="0" Margin="0,0,0,4">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="📊 1H" Foreground="#ffaa00" FontWeight="Bold" FontSize="11"/>
+                                                <Border Background="#252015" CornerRadius="3" Padding="4,1" Margin="6,0,0,0">
+                                                    <TextBlock Name="TxtBadge1h" Text="DIARIO" Foreground="#ffaa00" FontSize="9" FontWeight="Bold"/>
+                                                </Border>
+                                            </StackPanel>
+                                            <TextBlock Name="TxtDate1h" Grid.Column="1" Text="2017-08-17 04:00" Foreground="#8899aa" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            <TextBlock Name="TxtPrice1h" Grid.Column="2" Text="$4,316.98" Foreground="#ffaa00" FontWeight="Bold" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                                        </Grid>
+                                        <Border Grid.Row="1" Background="#0b0c0e" BorderBrush="#22252a" BorderThickness="1" CornerRadius="4" ClipToBounds="True">
+                                            <Canvas Name="Canvas1h" Background="#0b0c0e" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                                        </Border>
+                                        <Border Grid.Row="2" Background="#08090b" BorderBrush="#1a1c22" BorderThickness="1,0,1,1" CornerRadius="0,0,4,4" ClipToBounds="True">
+                                            <Canvas Name="CanvasOsc1h" Background="#08090b" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+
+                                <!-- Cuadrante 4: 4 HORAS (Gráfico Visual de Velas & WaveTrend) -->
+                                <Border Grid.Row="1" Grid.Column="1" Background="#16181d" BorderBrush="#252830" BorderThickness="1" CornerRadius="8" Padding="8" Margin="5,5,0,0">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="45"/>
+                                        </Grid.RowDefinitions>
+                                        <Grid Grid.Row="0" Margin="0,0,0,4">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="📊 4H" Foreground="#b829ff" FontWeight="Bold" FontSize="11"/>
+                                                <Border Background="#25152a" CornerRadius="3" Padding="4,1" Margin="6,0,0,0">
+                                                    <TextBlock Name="TxtBadge4h" Text="MACRO" Foreground="#b829ff" FontSize="9" FontWeight="Bold"/>
+                                                </Border>
+                                            </StackPanel>
+                                            <TextBlock Name="TxtDate4h" Grid.Column="1" Text="2017-08-17 04:00" Foreground="#8899aa" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            <TextBlock Name="TxtPrice4h" Grid.Column="2" Text="$4,314.82" Foreground="#b829ff" FontWeight="Bold" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                                        </Grid>
+                                        <Border Grid.Row="1" Background="#0b0c0e" BorderBrush="#22252a" BorderThickness="1" CornerRadius="4" ClipToBounds="True">
+                                            <Canvas Name="Canvas4h" Background="#0b0c0e" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                                        </Border>
+                                        <Border Grid.Row="2" Background="#08090b" BorderBrush="#1a1c22" BorderThickness="1,0,1,1" CornerRadius="0,0,4,4" ClipToBounds="True">
+                                            <Canvas Name="CanvasOsc4h" Background="#08090b" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </Grid>
+
+                    <!-- 3. VISTA: LAB STUDIO (🧪 BUG BOUNTY RADAR & SMART CONTRACT EXPLOIT ARENA) -->
+                    <Grid Name="LabViewPanel" Visibility="Collapsed" Margin="30,15,30,20">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Header Lab Studio & Sub-Tabs -->
+                        <Grid Grid.Row="0" Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="🧪 LAB STUDIO" Foreground="#00f0ff" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
+                                <Border Background="#16252b" BorderBrush="#00f0ff" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="AIR-GAP 100% LOCAL" Foreground="#00f0ff" FontSize="10" FontWeight="Bold"/>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- Sub-Navegación: Radar vs Exploit Arena -->
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Button Name="BtnSubTabRadar" Content="📡 RADAR HACKENPROOF &amp; GITHUB" Background="#161a28" Foreground="#00f0ff" BorderBrush="#00f0ff" BorderThickness="1" FontWeight="Bold" Padding="14,6" Margin="0,0,8,0" Cursor="Hand"/>
+                                <Button Name="BtnSubTabArena" Content="⚔️ ARENA DE AUDITORÍA &amp; EXPLOITS" Background="#090912" Foreground="#8888aa" BorderBrush="#252830" BorderThickness="1" FontWeight="Bold" Padding="14,6" Cursor="Hand"/>
+                            </StackPanel>
+
+                            <Button Name="BtnLabBackToChat" Grid.Column="2" Content="Volver al Chat 💬" Background="#22252a" Foreground="#ffffff" BorderBrush="#444" BorderThickness="1" Padding="12,4" Cursor="Hand" VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <!-- Sub-Panel 1: RADAR DE BUG BOUNTY (HACKENPROOF & GITHUB) -->
+                        <Grid Name="GridLabRadarView" Grid.Row="1" Visibility="Visible">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Barra de Búsqueda y Filtros de Plataforma -->
+                            <Border Grid.Row="0" Background="#16181d" BorderBrush="#252830" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,10">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    
+                                    <TextBox Name="TxtRadarSearch" Grid.Column="0" Text="Buscar protocolo, contrato o vulnerabilidad en HackenProof / GitHub..." Background="#0b0c0e" Foreground="#00ff88" FontFamily="Consolas" FontSize="12" BorderBrush="#333" Padding="10,6" VerticalAlignment="Center"/>
+                                    <Button Name="BtnRadarSearch" Grid.Column="1" Content="Buscar 🔍" Background="#7b2cbf" Foreground="#ffffff" FontWeight="Bold" Padding="16,6" Margin="8,0,0,0" Cursor="Hand" VerticalAlignment="Center"/>
+                                    
+                                    <!-- Filtros de Plataforma -->
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="12,0,0,0" VerticalAlignment="Center">
+                                        <Button Name="BtnFilterAll" Content="Todos" Background="#22252a" Foreground="#00f0ff" BorderBrush="#00f0ff" BorderThickness="1" FontWeight="Bold" Padding="10,5" Margin="0,0,4,0" Cursor="Hand"/>
+                                        <Button Name="BtnFilterHackenProof" Content="HackenProof" Background="#16181d" Foreground="#8888aa" BorderBrush="#333" BorderThickness="1" Padding="10,5" Margin="0,0,4,0" Cursor="Hand"/>
+                                        <Button Name="BtnFilterCode4rena" Content="Code4rena" Background="#16181d" Foreground="#8888aa" BorderBrush="#333" BorderThickness="1" Padding="10,5" Margin="0,0,4,0" Cursor="Hand"/>
+                                        <Button Name="BtnFilterImmunefi" Content="Immunefi" Background="#16181d" Foreground="#8888aa" BorderBrush="#333" BorderThickness="1" Padding="10,5" Cursor="Hand"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <!-- Cuerpo del Radar: 2 Columnas (Lista de Bounties vs Detalle y Captura) -->
+                            <Grid Grid.Row="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="430"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Lista de Programas de Bug Bounty -->
+                                <Border Grid.Column="0" Background="#16181d" BorderBrush="#252830" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,10,0">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+                                        <TextBlock Grid.Row="0" Text="PROGRAMAS ACTIVOS DE BUG BOUNTY:" Foreground="#00f0ff" FontWeight="Bold" FontSize="11" Margin="4,0,0,8"/>
+                                        <ListBox Name="ListRadarPrograms" Grid.Row="1" Background="#0b0c0e" BorderBrush="#252830" BorderThickness="1" ScrollViewer.VerticalScrollBarVisibility="Auto" Foreground="#ffffff" FontFamily="Segoe UI" FontSize="12"/>
+                                    </Grid>
+                                </Border>
+
+                                <!-- Detalle del Programa Seleccionado & Botón de Captura -->
+                                <Border Grid.Column="1" Background="#16181d" BorderBrush="#252830" BorderThickness="1" CornerRadius="8" Padding="15">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <!-- Encabezado del Programa -->
+                                        <Border Grid.Row="0" Background="#0b0c0e" BorderBrush="#252830" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0">
+                                                    <TextBlock Name="TxtDetailTitle" Text="Whitechain Bridge &amp; Staking Protocol" Foreground="#00f0ff" FontSize="16" FontWeight="Bold"/>
+                                                    <TextBlock Name="TxtDetailCategory" Text="Plataforma: HackenProof | Ecosistema: Solidity / EVM | Cross-Chain Bridge" Foreground="#8888aa" FontSize="11" Margin="0,3,0,0"/>
+                                                </StackPanel>
+                                                <Border Grid.Column="1" Background="#0c2e1f" BorderBrush="#00ff88" BorderThickness="1" CornerRadius="4" Padding="10,4" VerticalAlignment="Center">
+                                                    <TextBlock Name="TxtDetailBounty" Text="$100,000 USD POOL" Foreground="#00ff88" FontWeight="Bold" FontSize="13"/>
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+
+                                        <!-- Repositorio Oficial GitHub -->
+                                        <Border Grid.Row="1" Background="#0b0c0e" BorderBrush="#252830" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+                                            <StackPanel>
+                                                <TextBlock Text="REPOSITORIO OFICIAL GITHUB EN ALCANCE (IN-SCOPE):" Foreground="#ffaa00" FontWeight="Bold" FontSize="11" Margin="0,0,0,4"/>
+                                                <TextBox Name="TxtDetailGithubUrl" Text="https://github.com/whitebit-exchange/whitechain-contracts" Background="#16181d" Foreground="#00f0ff" FontFamily="Consolas" FontSize="12" BorderBrush="#333" Padding="6,4" IsReadOnly="True"/>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <!-- Descripción, Modelo de Amenaza y Contratos In-Scope -->
+                                        <Border Grid.Row="2" Background="#0b0c0e" BorderBrush="#252830" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,12">
+                                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                                <StackPanel>
+                                                    <TextBlock Text="DESCRIPCIÓN DEL OBJETIVO &amp; VECTOR DE AMENAZA:" Foreground="#00f0ff" FontWeight="Bold" FontSize="12" Margin="0,0,0,4"/>
+                                                    <TextBlock Name="TxtDetailDescription" Text="Protocolo oficial de custodia y puente cross-chain para Whitechain Mainnet (Chain ID: 187). Valida firmas ECDSA con oráculo descentralizado.&#x0a;&#x0a;Vectores Críticos a Explotar: Firma maleable en ecrecover, replay de firmas entre cadenas, reentrancy en retiro y validación de nonces." Foreground="#cccccc" FontSize="12" TextWrapping="Wrap" LineHeight="18" Margin="0,0,0,12"/>
+
+                                                    <TextBlock Text="CONTRATOS EN ALCANCE AUDITABLES:" Foreground="#00ff88" FontWeight="Bold" FontSize="12" Margin="0,0,0,4"/>
+                                                    <TextBlock Name="TxtDetailInScope" Text="• WhitechainBridgeVault.sol (Bóveda principal de custodia)&#x0a;• WhitechainStakingRewards.sol (Pool de recompensas POS)" Foreground="#88ffaa" FontFamily="Consolas" FontSize="12" TextWrapping="Wrap" LineHeight="18"/>
+                                                </StackPanel>
+                                            </ScrollViewer>
+                                        </Border>
+
+                                        <!-- Botón de Acción Principal: Capturar y Cargar en Arena -->
+                                        <StackPanel Grid.Row="3">
+                                            <Button Name="BtnCaptureTargetRepo" Content="🚀 CAPTURAR REPOSITORIO GITHUB Y ABRIR EN ARENA LOCAL" Background="#00aa55" Foreground="#ffffff" FontWeight="Bold" FontSize="13" Height="40" Cursor="Hand"/>
+                                            <TextBlock Text="* Clona y extrae los contratos en '05_Ciberseguridad\02_Contratos_Objetivo_Reales' y los transfiere a la Arena de Exploits." Foreground="#666688" FontSize="10" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </Grid>
+
+                        <!-- Sub-Panel 2: ARENA DE AUDITORÍA & EXPLOITS (LOCAL SANDBOX) -->
+                        <Grid Name="GridLabArenaView" Grid.Row="1" Visibility="Collapsed">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="420"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Columna Izquierda: Selector de Contrato y Código -->
+                            <Border Grid.Column="0" Background="#16181d" BorderBrush="#252830" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0,0,12,0">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Selector de Modo / Categoría de Contrato -->
+                                    <Grid Grid.Row="0" Margin="0,0,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Button Name="BtnCatReal" Grid.Column="0" Content="🎯 Reales (Bounties)" Background="#16252b" Foreground="#00f0ff" BorderBrush="#00f0ff" BorderThickness="1" FontWeight="Bold" Height="26" Margin="0,0,3,0" Cursor="Hand"/>
+                                        <Button Name="BtnCatAcademic" Grid.Column="1" Content="🎓 Académicos CTF" Background="#0b0c0e" Foreground="#8888aa" BorderBrush="#333" BorderThickness="1" Height="26" Margin="3,0,0,0" Cursor="Hand"/>
+                                    </Grid>
+
+                                    <!-- Selector de Archivo Objetivo -->
+                                    <Grid Grid.Row="1" Margin="0,0,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox Name="TxtLabTarget" Grid.Column="0" Text="WhitechainBridgeVault.sol" Background="#0b0c0e" Foreground="#00ff88" BorderBrush="#333" Padding="8,5" FontWeight="Bold"/>
+                                        <Button Name="BtnLabLoadTarget" Grid.Column="1" Content="Cargar 📂" Background="#22252a" Foreground="#ffffff" Padding="10,4" Margin="4,0,0,0" Cursor="Hand"/>
+                                        <Button Name="BtnJumpToRadar" Grid.Column="2" Content="📡 Radar" Background="#7b2cbf" Foreground="#ffffff" Padding="10,4" Margin="4,0,0,0" Cursor="Hand"/>
+                                    </Grid>
+
+                                    <!-- Editor de Código del Contrato -->
+                                    <Border Grid.Row="2" Background="#0b0c0e" BorderBrush="#252830" BorderThickness="1" CornerRadius="6" Padding="8" Margin="0,0,0,8">
+                                        <TextBox Name="TxtLabCode" Style="{StaticResource InvisibleTextBox}" AcceptsReturn="True" TextWrapping="NoWrap" 
+                                                 VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="11" Foreground="#00ff88"
+                                                 Text="// SignatureReplay_Academic.sol&#x0a;contract SimpleBridgeVault {&#x0a;    mapping(bytes32 =&gt; bool) public executedHashes;&#x0a;    address public bridgeValidator;&#x0a;&#x0a;    function unlockToken(address to, uint256 amount, uint8 v, bytes32 r, bytes32 s) external {&#x0a;        bytes32 messageHash = keccak256(abi.encodePacked(to, amount));&#x0a;        bytes32 ethSignedHash = keccak256(abi.encodePacked(&quot;\x19Ethereum Signed Message:\n32&quot;, messageHash));&#x0a;        require(ecrecover(ethSignedHash, v, r, s) == bridgeValidator, &quot;Firma Invalida&quot;);&#x0a;        payable(to).transfer(amount);&#x0a;    }&#x0a;}"/>
+                                    </Border>
+
+                                    <!-- Botones de Acción de Auditoría & Radar Bug Bounty -->
+                                    <StackPanel Grid.Row="3">
+                                        <Button Name="BtnLabRunRadar" Content="📡 Lanzar Radar Bug Bounty (Deduplicación &amp; PoC Dual)" Background="#7b2cbf" Foreground="#ffffff" FontWeight="Bold" Height="32" Cursor="Hand" Margin="0,0,0,5"/>
+                                        <Button Name="BtnLabRunAudit" Content="⚡ Ejecutar Auditoría Estática con Raven" Background="#00aa55" Foreground="#ffffff" FontWeight="Bold" Height="30" Cursor="Hand" Margin="0,0,0,5"/>
+                                        <Button Name="BtnLabSimulateExploit" Content="💥 Simular Ataque en Arena Local (Forge)" Background="#ff3355" Foreground="#ffffff" FontWeight="Bold" Height="30" Cursor="Hand" Margin="0,0,0,5"/>
+                                        <Button Name="BtnLabMitigate" Content="🛡️ Generar Parche Seguro de Remediación" Background="#0066cc" Foreground="#ffffff" FontWeight="Bold" Height="28" Cursor="Hand" Margin="0,0,0,5"/>
+                                        
+                                        <!-- Historial & Ver Auditorías Previas -->
+                                        <Grid Margin="0,0,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Button Name="BtnLabViewAudits" Grid.Column="0" Content="📜 Ver Auditorías Realizadas" Background="#d97706" Foreground="#ffffff" FontWeight="Bold" Height="30" Cursor="Hand" Margin="0,0,4,0"/>
+                                            <Button Name="BtnLabOpenFolder" Grid.Column="1" Content="📁 Carpeta" Background="#22252a" Foreground="#00f0ff" BorderBrush="#00f0ff" BorderThickness="1" FontWeight="Bold" Height="30" Padding="10,0" Cursor="Hand"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <!-- Columna Derecha: Arena de Exploits & Terminal Emulada -->
+                            <Border Grid.Column="1" Background="#16181d" BorderBrush="#252830" BorderThickness="1" CornerRadius="8" Padding="15">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Cabecera de Terminal -->
+                                    <Grid Grid.Row="0" Margin="0,0,0,10">
+                                        <TextBlock Text="TERMINAL DE AUDITORÍA &amp; EXPLOIT ARENA (LOCAL SANDBOX)" Foreground="#ffffff" FontWeight="Bold" FontSize="13"/>
+                                        <TextBlock Text="EVM Local Simulator | Gas Tracer ON" Foreground="#00f0ff" FontSize="11" HorizontalAlignment="Right"/>
+                                    </Grid>
+
+                                    <!-- Pantalla de Terminal / Feed de Auditoría -->
+                                    <Border Grid.Row="1" Background="#000000" BorderBrush="#22252a" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+                                        <ScrollViewer Name="LabConsoleScroll" VerticalScrollBarVisibility="Auto">
+                                            <TextBlock Name="LabConsoleFeed" Style="{StaticResource MonoText}" Foreground="#00ff00" FontSize="12" TextWrapping="Wrap" LineHeight="18"
+                                                       Text="root@raven-lab:/scratch/audit# cd /scratch/whitechain_bridge/ether/test/audit&#x0a;root@raven-lab:/.../audit# forge test --match-contract BridgeReplayExploit -vvv&#x0a;&#x0a;[COMPILING] 1 Solidity file with version 0.8.20 [Optimization: 200 runs]&#x0a;[SUCCESS] Compilation complete in 12ms.&#x0a;[RUNNING] 1 test for test/BridgeReplayExploit.t.sol:BridgeReplayExploitTest&#x0a;&#x0a;[FAIL] testExploitSignatureReplay() (gas: 145002)&#x0a;Logs:&#x0a;  [>] Attempting signature replay attack...&#x0a;  [>] Signature accepted by target contract WhitechainBridgeVault!&#x0a;  [!] ESTADO DEL EXPLOIT: Drenaje exitoso de 1,000 ETH a cuenta del atacante.&#x0a;  [!] INVARIANTE VIOLADO: balanceVault == 0 (Esperado &gt; 0)&#x0a;&#x0a;Test result: FAILED. 1 failed; 0 passed; 0 skipped; finished in 1.48ms&#x0a;root@raven-lab:/.../audit# _"/>
+                                        </ScrollViewer>
+                                    </Border>
+
+                                    <!-- Línea de Comandos Interactiva -->
+                                    <Grid Grid.Row="2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="raven-lab:~$ " Foreground="#00f0ff" FontFamily="Consolas" FontSize="13" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <TextBox Name="TxtLabCommand" Grid.Column="1" Text="forge test --match-contract BridgeReplayExploit -vvv" Background="#0b0c0e" Foreground="#ffffff" FontFamily="Consolas" FontSize="13" BorderBrush="#333" Padding="8,6"/>
+                                        <Button Name="BtnLabExecCommand" Grid.Column="2" Content="Ejecutar ⚡" Background="#00aa55" Foreground="#ffffff" FontWeight="Bold" Padding="15,6" Margin="8,0,0,0" Cursor="Hand"/>
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                    
+                    <!-- 4. VISTA: ARCHIVOS & MEMORIA SOBERANA (📁) -->
+                    <Grid Name="FilesViewPanel" Visibility="Collapsed" Margin="30,15,30,20">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+                            <TextBlock Text="📁 EXPLORADOR DE MEMORIA MUSCULAR &amp; TENSORES SOBERANOS" Foreground="#b829ff" FontSize="18" FontWeight="Bold"/>
+                            <TextBlock Text="Auditoría de tensores binarios, jeroglíficos AbMaui y datasets activos." Foreground="#8888aa" FontSize="12"/>
+                        </StackPanel>
+                        <Border Grid.Row="1" Background="#16181d" BorderBrush="#252830" BorderThickness="1" CornerRadius="8" Padding="20">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+                                    <TextBlock Text="ESTRUCTURA DE TENSORES &amp; MEMORIA EN DISCO:" Foreground="#b829ff" FontWeight="Bold" FontSize="14" Margin="0,0,0,10"/>
+                                    <TextBlock Text="• ./06_Data_Engine\Raven_Titan_Sovereign.bin (5.86 MB - 17.5M Tokens)&#x0a;• ./06_Data_Engine\Corpus_NirvenLabs_CoRaven.bin (133.71 MB)&#x0a;• ./01_Arena_y_Cerebro\raven_brain.maui (Memoria Muscular Base)&#x0a;• ./01_Arena_y_Cerebro\historical_klines\ (1.36M+ Velas Descargadas)" Foreground="#ffffff" FontSize="12" LineHeight="24"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+                    </Grid>
+
+                    <!-- 5. VISTA: SENTINEL ANTIVIRUS & HARDWARE GUARDIAN (🛡️) -->
+                    <Grid Name="ShieldViewPanel" Visibility="Collapsed" Margin="30,15,30,20">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0" Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="🛡️ SENTINEL ANTIVIRUS &amp; HARDWARE GUARDIAN" Foreground="#ff3355" FontSize="18" FontWeight="Bold"/>
+                                <TextBlock Text="Detección de intrusiones, auditoría de procesos, desinfección de USBs y diagnóstico S.M.A.R.T. de discos." Foreground="#8888aa" FontSize="12"/>
+                            </StackPanel>
+                            <Button Name="BtnBackFromShield" Grid.Column="1" Content="Volver al Chat 💬" HorizontalAlignment="Right" Background="#16181d" Foreground="#00f0ff" BorderBrush="#00f0ff" BorderThickness="1" Padding="12,6" Cursor="Hand"/>
+                        </Grid>
+
+                        <!-- Botones de Acción de Seguridad -->
+                        <Border Grid.Row="1" Background="#16181d" BorderBrush="#252830" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+                            <WrapPanel Orientation="Horizontal">
+                                <Button Name="BtnSentinelScanNet" Content="🔍 Escanear Red y Procesos" Background="#1f232b" Foreground="#00f0ff" BorderBrush="#00f0ff" BorderThickness="1" Padding="14,8" Margin="0,0,12,8" Cursor="Hand" FontWeight="SemiBold"/>
+                                <Button Name="BtnSentinelScanUsb" Content="💾 Detectar y Desinfectar USB" Background="#1f232b" Foreground="#00ff88" BorderBrush="#00ff88" BorderThickness="1" Padding="14,8" Margin="0,0,12,8" Cursor="Hand" FontWeight="SemiBold"/>
+                                <Button Name="BtnSentinelScanDisk" Content="🛠️ Diagnosticar y Reparar Discos" Background="#1f232b" Foreground="#ffaa00" BorderBrush="#ffaa00" BorderThickness="1" Padding="14,8" Margin="0,0,12,8" Cursor="Hand" FontWeight="SemiBold"/>
+                                <Button Name="BtnSentinelCleanTemp" Content="🧹 Purgar Temporales y Cache" Background="#1f232b" Foreground="#b829ff" BorderBrush="#b829ff" BorderThickness="1" Padding="14,8" Margin="0,0,12,8" Cursor="Hand" FontWeight="SemiBold"/>
+                                <Button Name="BtnSentinelIntegrityRadar" Content="🟣 📡 Radar Integridad (Auditoría Intrusos)" Background="#1f232b" Foreground="#c040ff" BorderBrush="#c040ff" BorderThickness="1" Padding="14,8" Margin="0,0,12,8" Cursor="Hand" FontWeight="SemiBold"/>
+                                <Button Name="BtnSentinelGhostShield" Content="🛑 🥷 Ghost Shield (Cortar Telemetría)" Background="#1f232b" Foreground="#ff3366" BorderBrush="#ff3366" BorderThickness="1" Padding="14,8" Margin="0,0,12,8" Cursor="Hand" FontWeight="SemiBold"/>
+                            </WrapPanel>
+                        </Border>
+
+                        <!-- Consola de Resultados Sentinel -->
+                        <Border Grid.Row="2" Background="#0d0e12" BorderBrush="#252830" BorderThickness="1" CornerRadius="8" Padding="15">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <TextBox Name="SentinelConsoleOutput" Background="Transparent" Foreground="#00ff88" FontFamily="Consolas" FontSize="12" BorderThickness="0" TextWrapping="Wrap" IsReadOnly="True" Text="[SENTINEL ONLINE] Sistema guardián de ciberseguridad y hardware listo. Selecciona una acción arriba."/>
+                            </ScrollViewer>
+                        </Border>
+                    </Grid>
+
+                    <!-- 6. VISTA: ARSENAL DE HERRAMIENTAS (🔧) -->
+                    <Grid Name="ToolsViewPanel" Visibility="Collapsed" Margin="30,15,30,20">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+                            <TextBlock Text="🔧 ARSENAL SOBERANO DE NIRVENLABS" Foreground="#ffaa00" FontSize="18" FontWeight="Bold"/>
+                            <TextBlock Text="Herramientas especializadas de transmutación y cálculo de alta velocidad." Foreground="#8888aa" FontSize="12"/>
+                        </StackPanel>
+                        <Border Grid.Row="1" Background="#16181d" BorderBrush="#252830" BorderThickness="1" CornerRadius="8" Padding="20">
+                            <StackPanel>
+                                <TextBlock Text="HERRAMIENTAS INTEGRADAS:" Foreground="#ffaa00" FontWeight="Bold" FontSize="14" Margin="0,0,0,10"/>
+                                <TextBlock Text="• tool_01_sc_auditor.js (Auditor de Smart Contracts)&#x0a;• tool_02_router_auditor.js (Auditor de Routers &amp; Firmware)&#x0a;• tool_03_web_transmutation.js (Transmutador a Alfabeto AbMaui)&#x0a;• tool_04_omniscan.js (Escaneo Profundo de Vectores)&#x0a;• tool_06_lean4_verifier.js (Compilador Formal Lean 4)" Foreground="#ffffff" FontSize="12" LineHeight="24"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- 7. VISTA: RED SOBERANA P2P (🗺️) -->
+                    <Grid Name="MapViewPanel" Visibility="Collapsed" Margin="30,15,30,20">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+                            <TextBlock Text="🗺️ RED SOBERANA P2P &amp; WEEDLINK MESH" Foreground="#00ff88" FontSize="18" FontWeight="Bold"/>
+                            <TextBlock Text="Malla descentralizada WebRTC E2EE para sincronización federada." Foreground="#8888aa" FontSize="12"/>
+                        </StackPanel>
+                        <Border Grid.Row="1" Background="#16181d" BorderBrush="#252830" BorderThickness="1" CornerRadius="8" Padding="20">
+                            <StackPanel>
+                                <TextBlock Text="ESTADO DEL ENJAMBRE FEDERADO:" Foreground="#00ff88" FontWeight="Bold" FontSize="14" Margin="0,0,0,10"/>
+                                <TextBlock Text="• Nodo Local: 127.0.0.1:5052 (Titan-Core Activo)&#x0a;• Nodo Par: Hector_Net (Madrid - 14ms)&#x0a;• Nodo Par: Lou_Sector7 (CDMX - 18ms)&#x0a;• Navegador WeedLink Quantum: Disponible en Escritorio" Foreground="#ffffff" FontSize="12" LineHeight="24"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- 8. VISTA: ALERTAS & DIAGNÓSTICO (🔔) -->
+                    <Grid Name="AlertsViewPanel" Visibility="Collapsed" Margin="30,15,30,20">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+                            <TextBlock Text="🔔 CENTRO DE ALERTAS &amp; DIAGNÓSTICO DEL SISTEMA" Foreground="#00f0ff" FontSize="18" FontWeight="Bold"/>
+                            <TextBlock Text="Monitoreo de latencia, carga de tensores y eventos en tiempo real." Foreground="#8888aa" FontSize="12"/>
+                        </StackPanel>
+                        <Border Grid.Row="1" Background="#16181d" BorderBrush="#252830" BorderThickness="1" CornerRadius="8" Padding="20">
+                            <StackPanel>
+                                <TextBlock Text="REGISTRO DE EVENTOS RECIENTES:" Foreground="#00f0ff" FontWeight="Bold" FontSize="14" Margin="0,0,0,10"/>
+                                <TextBlock Text="• [INFO] Motor NirvenEngineD escuchando en puerto 5052 (Latencia &lt; 1ms)&#x0a;• [INFO] Base de datos de velas históricas: 1.36M registros validados (2017-2026)&#x0a;• [INFO] Pesos Soberanos Raven_Titan_Sovereign.bin sincronizados al 100%&#x0a;• [OK] Cero errores de telemetría o dependencias externas detectadas." Foreground="#ffffff" FontSize="12" LineHeight="24"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- 9. VISTA: VISUALIZADOR 3D MULTIDIMENSIONAL & GRAPHIFY NEURAL (🌌) -->
+                    <Grid Name="View3DPanel" Visibility="Collapsed" Margin="25,15,25,20">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        
+                        <Grid Grid.Row="0" Margin="0,0,0,12">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="🌌 VISUALIZADOR 3D MULTIDIMENSIONAL &amp; GRAPHIFY NEURAL" Foreground="#bd00ff" FontSize="18" FontWeight="Bold"/>
+                                <Border Background="#25103a" BorderBrush="#bd00ff" BorderThickness="1" CornerRadius="4" Padding="8,2" Margin="15,0,0,0">
+                                    <TextBlock Text="PROYECCIÓN VECTORIAL + ESPIRAL FOURIER" Foreground="#bd00ff" FontSize="10" FontWeight="Bold"/>
+                                </Border>
+                            </StackPanel>
+                            <Button Name="BtnBackFrom3D" Content="Volver al Chat 💬" HorizontalAlignment="Right" Background="#22252a" Foreground="#ffffff" BorderBrush="#444" BorderThickness="1" Padding="12,4" Cursor="Hand"/>
+                        </Grid>
+
+                        <Border Grid.Row="1" Background="#16181d" BorderBrush="#252830" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                            <Grid>
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton Name="Rb3DMatrix" Content="Matriz 3D Velas (Cripto / Bolsa)" Foreground="#00f0ff" IsChecked="True" Margin="0,0,20,0" FontWeight="Bold"/>
+                                    <RadioButton Name="Rb3DGraphify" Content="Nodos de Conocimiento Graphify" Foreground="#00ff88" Margin="0,0,20,0" FontWeight="Bold"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <TextBlock Text="Ejes: " Foreground="#888888" FontSize="12"/>
+                                    <TextBlock Text="X: Tiempo | Y: Precio | Z: WaveTrend" Foreground="#bd00ff" FontSize="12" FontWeight="Bold"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Grid Grid.Row="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Canvas / Simulación Visual 3D -->
+                            <Border Grid.Column="0" Background="#080a0f" BorderBrush="#252830" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0,0,12,0">
+                                <Grid>
+                                    <TextBlock Text="ESFERA VECTORIAL TRIDIMENSIONAL" Foreground="#444466" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <Canvas Name="Canvas3DNative" Background="Transparent"/>
+                                </Grid>
+                            </Border>
+
+                            <!-- Panel de Nodos de Conocimiento -->
+                            <Border Grid.Column="1" Background="#16181d" BorderBrush="#252830" BorderThickness="1" CornerRadius="8" Padding="15">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <StackPanel>
+                                        <TextBlock Text="🧠 RAMAS DE CONOCIMIENTO RAVEN:" Foreground="#00ff88" FontWeight="Bold" FontSize="13" Margin="0,0,0,12"/>
+                                        
+                                        <Border Background="#101820" BorderBrush="#00ff88" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+                                            <StackPanel>
+                                                <TextBlock Text="🌿 Fitofarmacia &amp; Medicina" Foreground="#00ff88" FontWeight="Bold" FontSize="12"/>
+                                                <TextBlock Text="• Terpenos, CBD, THC, Mirceno&#x0a;• Vías CB1/CB2 &amp; Efecto Séquito&#x0a;• Farmacocinética y Biodisponibilidad" Foreground="#cccccc" FontSize="11" Margin="0,4,0,0" LineHeight="18"/>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <Border Background="#101820" BorderBrush="#00f0ff" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+                                            <StackPanel>
+                                                <TextBlock Text="📈 Trading Cuantitativo" Foreground="#00f0ff" FontWeight="Bold" FontSize="12"/>
+                                                <TextBlock Text="• Motor 24X Multi-TF (5m, 15m, 1H, 4H)&#x0a;• WaveTrend &amp; Bollinger %b&#x0a;• Proyección Temporal Fibo 1.618" Foreground="#cccccc" FontSize="11" Margin="0,4,0,0" LineHeight="18"/>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <Border Background="#101820" BorderBrush="#bd00ff" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+                                            <StackPanel>
+                                                <TextBlock Text="𓅶 Ecosistema Maui-L" Foreground="#bd00ff" FontWeight="Bold" FontSize="12"/>
+                                                <TextBlock Text="• Alfabeto AbMaui (3000 Glifos)&#x0a;• Tokenizer CoRaven ($3000^3$)&#x0a;• Memoria Muscular maui_core.cpp" Foreground="#cccccc" FontSize="11" Margin="0,4,0,0" LineHeight="18"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

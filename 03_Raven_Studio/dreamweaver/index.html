@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raven Dreamweaver [Royal Peace Edition]</title>
+    
+    <!-- CodeMirror Local -->
+    <link rel="stylesheet" href="codemirror/codemirror.css">
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Barra de Menú Principal (Native Style) -->
+    <div class="menubar">
+        <div class="menu-item"><span class="brand-logo">R</span> Ravenweaver</div>
+        <div class="menu-item active">File</div>
+        <div class="menu-item">Edit</div>
+        <div class="menu-item">View</div>
+        <div class="menu-item">Insert</div>
+        <div class="menu-item">Tools</div>
+        <div class="menu-item">Find</div>
+        <div class="menu-item">Site</div>
+        <div class="menu-item">Window</div>
+        <div class="menu-item">Help</div>
+        <div class="spacer"></div>
+        <div class="view-toggles">
+            <button class="toggle-btn">Code</button>
+            <button class="toggle-btn active">Split</button>
+            <button class="toggle-btn">Live</button>
+        </div>
+    </div>
+
+    <!-- Barra de Herramientas Secundaria -->
+    <div class="toolbar">
+        <div class="tool-group">
+            <span class="icon">📄</span> index.html
+        </div>
+        <div class="tool-group right">
+            <span class="icon">📱</span>
+            <span class="icon">💻</span>
+            <span class="icon">🌐</span>
+        </div>
+    </div>
+
+    <div class="workspace">
+        <!-- Contenedor Izquierdo (Diseño + Código) -->
+        <div class="main-editor">
+            
+            <!-- Mitad Superior: Live Design -->
+            <div class="design-view">
+                <iframe id="livePreview" frameborder="0"></iframe>
+            </div>
+            
+            <!-- Gutter Horizontal -->
+            <div class="gutter-h" id="gutter-h">
+                <div class="handle"></div>
+            </div>
+
+            <!-- Mitad Inferior: Código -->
+            <div class="code-view">
+                <textarea id="codeEditor"><div class="royal-container">
+    <h1>Protegiendo a la Humanidad</h1>
+    <p>Buscando la Paz mediante Arquitectura de Sistemas.</p>
+    <button class="btn-primary">Inicializar Escudo</button>
+</div>
+
+<style>
+    body { margin: 0; font-family: 'Inter', sans-serif; background: #0a0a0f; color: #fff; display:flex; justify-content:center; align-items:center; height: 100vh; }
+    .royal-container { text-align: center; background: rgba(106, 13, 173, 0.2); border: 1px solid rgba(0, 229, 255, 0.3); padding: 40px; border-radius: 12px; box-shadow: 0 0 20px rgba(106, 13, 173, 0.4); backdrop-filter: blur(10px); }
+    h1 { color: #00E5FF; margin-bottom: 10px; font-weight: 600; }
+    p { color: #aaa; margin-bottom: 30px; }
+    .btn-primary { background: #6A0DAD; color: #fff; border: 1px solid #00E5FF; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; transition: 0.3s; }
+    .btn-primary:hover { background: #00E5FF; color: #000; box-shadow: 0 0 15px rgba(0, 229, 255, 0.6); }
+</style></textarea>
+            </div>
+        </div>
+
+        <!-- Barra Lateral Derecha (Paneles) -->
+        <div class="sidebar">
+            <!-- Panel CC Libraries / CSS Designer -->
+            <div class="panel">
+                <div class="panel-header">
+                    <span>CSS Designer</span>
+                    <span class="icon">≡</span>
+                </div>
+                <div class="panel-content">
+                    <div class="section-title">Sources</div>
+                    <div class="list-item active">style.css</div>
+                    <div class="list-item">&lt;style&gt;</div>
+                    
+                    <div class="section-title" style="margin-top:15px;">Properties</div>
+                    <div class="prop-group">
+                        <label>Background</label>
+                        <div class="color-box" style="background:#0a0a0f;"></div>
+                    </div>
+                    <div class="prop-group">
+                        <label>Royal Purple</label>
+                        <div class="color-box" style="background:#6A0DAD;"></div>
+                    </div>
+                    <div class="prop-group">
+                        <label>Peace Blue</label>
+                        <div class="color-box" style="background:#00E5FF;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel DOM -->
+            <div class="panel">
+                <div class="panel-header">
+                    <span>DOM</span>
+                    <span class="icon">≡</span>
+                </div>
+                <div class="panel-content dom-tree">
+                    <div><span class="tag">body</span></div>
+                    <div style="padding-left:15px;"><span class="tag">div</span> <span class="class">.royal-container</span></div>
+                    <div style="padding-left:30px;"><span class="tag">h1</span></div>
+                    <div style="padding-left:30px;"><span class="tag">p</span></div>
+                    <div style="padding-left:30px;"><span class="tag">button</span> <span class="class">.btn-primary</span></div>
+                </div>
+            </div>
+            
+            <!-- Panel Files -->
+            <div class="panel">
+                <div class="panel-header">
+                    <span>Local Files</span>
+                    <span class="icon">≡</span>
+                </div>
+                <div class="panel-content file-tree">
+                    <div>📁 03_Raven_Studio</div>
+                    <div style="padding-left:15px;">📁 dreamweaver</div>
+                    <div style="padding-left:30px;" class="active">📄 index.html</div>
+                    <div style="padding-left:30px;">📄 style.css</div>
+                    <div style="padding-left:30px;">📄 app.js</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts de CodeMirror Local -->
+    <script src="codemirror/codemirror.js"></script>
+    <script src="codemirror/xml.js"></script>
+    <script src="codemirror/css.js"></script>
+    <script src="codemirror/javascript.js"></script>
+    <script src="codemirror/htmlmixed.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,397 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WeedLink Quantum Browser" Height="850" Width="1450"
+        WindowStyle="None" Background="#050508" ResizeMode="CanResize"
+        WindowStartupLocation="CenterScreen">
+    
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="45" ResizeBorderThickness="8" GlassFrameThickness="0" CornerRadius="0" />
+    </WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Consolas, Segoe UI, Roboto" />
+        </Style>
+        <DropShadowEffect x:Key="NeonCyan" Color="#00f0ff" BlurRadius="12" ShadowDepth="0" Opacity="0.8"/>
+        <DropShadowEffect x:Key="NeonPurple" Color="#b829ff" BlurRadius="15" ShadowDepth="0" Opacity="0.7"/>
+        <DropShadowEffect x:Key="NeonGreen" Color="#00ff88" BlurRadius="12" ShadowDepth="0" Opacity="0.7"/>
+
+        <Style x:Key="TabBtn" TargetType="Button">
+            <Setter Property="Background" Value="#101016"/>
+            <Setter Property="Foreground" Value="#aaaaaa"/>
+            <Setter Property="BorderBrush" Value="#222233"/>
+            <Setter Property="BorderThickness" Value="1,1,1,0"/>
+            <Setter Property="Padding" Value="14,6"/>
+            <Setter Property="Margin" Value="0,0,4,0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+        </Style>
+
+        <Style x:Key="NavBtn" TargetType="Button">
+            <Setter Property="Background" Value="#12121c"/>
+            <Setter Property="Foreground" Value="#00f0ff"/>
+            <Setter Property="BorderBrush" Value="#252538"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Width" Value="34"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+        </Style>
+
+        <Style x:Key="BookmarkBtn" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#8888aa"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Margin" Value="0,0,16,0"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Resources>
+
+    <Border BorderBrush="#b829ff" BorderThickness="1.5">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="42"/>
+                <RowDefinition Height="46"/>
+                <RowDefinition Height="28"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="28"/>
+            </Grid.RowDefinitions>
+
+            <!-- 1. BARRA DE PESTAÑAS -->
+            <Border Grid.Row="0" Background="#09090e" BorderBrush="#1a1a24" BorderThickness="0,0,0,1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="180"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="130"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0,0,0">
+                        <TextBlock Text="WEED" Foreground="#00f0ff" FontSize="16" FontWeight="Bold" Effect="{StaticResource NeonCyan}"/>
+                        <TextBlock Text="LINK" Foreground="#b829ff" FontSize="16" FontWeight="Bold" Margin="2,0,0,0" Effect="{StaticResource NeonPurple}"/>
+                        <Border Background="#1a1a28" CornerRadius="4" Padding="4,1" Margin="8,0,0,0">
+                            <TextBlock Text="P2P BROWSER" Foreground="#00ff88" FontSize="9" FontWeight="Bold"/>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Name="TabsContainer" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom" Margin="10,0,0,0">
+                        <Button Name="TabSwarm" Content="🌐 WeedLink Swarm (P2P)" Style="{StaticResource TabBtn}" Background="#161622" Foreground="#00f0ff" FontWeight="Bold" BorderBrush="#00f0ff"/>
+                        <Button Name="TabWTube" Content="🎥 WTube Stream" Style="{StaticResource TabBtn}"/>
+                        <Button Name="TabGitHigh" Content="📦 GitHigh Repos" Style="{StaticResource TabBtn}"/>
+                        <Button Name="TabNew" Content="+" Style="{StaticResource TabBtn}" Width="30" Foreground="#00f0ff" FontWeight="Bold"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0">
+                        <Button Name="MinBtn" Content="—" Style="{StaticResource NavBtn}" Width="30" Height="26" Foreground="#aaaaaa"/>
+                        <Button Name="MaxBtn" Content="□" Style="{StaticResource NavBtn}" Width="30" Height="26" Foreground="#aaaaaa"/>
+                        <Button Name="CloseBtn" Content="✕" Style="{StaticResource NavBtn}" Width="30" Height="26" Foreground="#ff3355" BorderBrush="#551122"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- 2. BARRA DE NAVEGACIÓN Y URL -->
+            <Border Grid.Row="1" Background="#0e0e16" BorderBrush="#1f1f2e" BorderThickness="0,0,0,1" Padding="12,6">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="130"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="220"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Name="BtnBack" Content="◀" Style="{StaticResource NavBtn}"/>
+                        <Button Name="BtnForward" Content="▶" Style="{StaticResource NavBtn}"/>
+                        <Button Name="BtnReload" Content="🔄" Style="{StaticResource NavBtn}"/>
+                        <Button Name="BtnHome" Content="🏠" Style="{StaticResource NavBtn}"/>
+                    </StackPanel>
+
+                    <Border Grid.Column="1" Background="#07070b" BorderBrush="#35354e" BorderThickness="1.5" CornerRadius="8" Padding="10,0" Margin="10,0,15,0" WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <Border Grid.Column="0" Background="#00ff88" CornerRadius="4" Padding="5,1" VerticalAlignment="Center" Margin="0,0,8,0">
+                                <TextBlock Text="🔒 WEED:// P2P E2EE" Foreground="#000000" FontSize="10" FontWeight="Bold"/>
+                            </Border>
+
+                            <TextBox Name="UrlBar" Grid.Column="1" Text="weed://githigh.net/p2p-swarm/titan-core" Background="Transparent" Foreground="#ffffff" FontSize="13" BorderThickness="0" VerticalAlignment="Center"/>
+
+                            <TextBlock Grid.Column="2" Text="⚡ 0.2ms latency" Foreground="#00f0ff" FontSize="11" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Column="2" Background="#141420" BorderBrush="#2a2a3e" BorderThickness="1" CornerRadius="6" Padding="10,4">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <Ellipse Width="8" Height="8" Fill="#00ff88" Margin="0,0,6,0"/>
+                            <TextBlock Text="NODO LOCAL: 5052 (Activo)" Foreground="#ffffff" FontSize="11" FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- 3. BARRA DE MARCADORES -->
+            <Border Grid.Row="2" Background="#0a0a10" BorderBrush="#181824" BorderThickness="0,0,0,1" Padding="16,4">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="★ MARCADORES SOBERANOS: " Foreground="#555577" FontSize="10" FontWeight="Bold" Margin="0,0,10,0"/>
+                    <Button Name="BmSwarm" Content="🌐 Red P2P Enjambre" Style="{StaticResource BookmarkBtn}"/>
+                    <Button Name="BmWTube" Content="🎥 WTube Descentralizado" Style="{StaticResource BookmarkBtn}"/>
+                    <Button Name="BmGit" Content="📦 GitHigh Repositorios" Style="{StaticResource BookmarkBtn}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 4. CONTENIDO PRINCIPAL -->
+            <Grid Grid.Row="3" Background="#050508">
+                <!-- VISTA SWARM -->
+                <Grid Name="ViewSwarm" Visibility="Visible">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="320"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Background="#08080d" BorderBrush="#181824" BorderThickness="0,0,1,0" Padding="20">
+                        <StackPanel>
+                            <TextBlock Text="NODOS ENJAMBRE P2P" Foreground="#00f0ff" FontSize="14" FontWeight="Bold" Margin="0,0,0,15" Effect="{StaticResource NeonCyan}"/>
+                            
+                            <Border Background="#101018" BorderBrush="#00f0ff" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock Text="⚡ Nodo Primario (Local)" Foreground="#ffffff" FontWeight="Bold" FontSize="12"/>
+                                    <TextBlock Text="IP: 127.0.0.1:5052 | Latencia: 0.1ms" Foreground="#00ff88" FontSize="11"/>
+                                    <TextBlock Text="Estado: Sincronizado (17.5M Tokens)" Foreground="#8888aa" FontSize="10"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Background="#101018" BorderBrush="#252538" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock Text="🌐 Nodo Par: Hector_Net (Madrid, ES)" Foreground="#ffffff" FontWeight="Bold" FontSize="12"/>
+                                    <TextBlock Text="Canal: WebRTC DataChannel | Ping: 14ms" Foreground="#00f0ff" FontSize="11"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Background="#101018" BorderBrush="#252538" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock Text="🌐 Nodo Par: Lou_Sector7 (CDMX, MX)" Foreground="#ffffff" FontWeight="Bold" FontSize="12"/>
+                                    <TextBlock Text="Canal: WebRTC DataChannel | Ping: 18ms" Foreground="#00f0ff" FontSize="11"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Button Name="BtnSyncSwarm" Content="🔄 Sincronizar Pesos P2P" Height="36" Background="#1a1228" Foreground="#b829ff" BorderBrush="#b829ff" BorderThickness="1" Margin="0,15,0,0" FontWeight="Bold" Cursor="Hand"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="1" Padding="25">
+                        <StackPanel>
+                            <TextBlock Text="ESTADO DE LA RED DESCENTRALIZADA GITHIGH / WEEDLINK" Foreground="#ffffff" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+                            <TextBlock Text="Túnel P2P E2EE activo sin servidores centrales. Transferencia directa de tensores, video RQC y código." Foreground="#8888aa" FontSize="12" Margin="0,0,0,20"/>
+
+                            <Border Background="#030306" BorderBrush="#1f1f2e" BorderThickness="1" CornerRadius="6" Padding="15">
+                                <ScrollViewer Height="380" VerticalScrollBarVisibility="Auto">
+                                    <TextBlock Name="SwarmLog" Text="[WEEDLINK P2P]: Inicializando protocolo de descubrimiento ICE/STUN...&#x0a;[WEEDLINK P2P]: Canal WebRTC DataChannel establecido con nodo Titan-Core (0.1ms)&#x0a;[WEEDLINK P2P]: Enjambre federado listo. Cero dependencias de servidores externos.&#x0a;[WEEDLINK P2P]: Sincronización continua de pesos neuronales (Raven_Titan_Sovereign.bin) [OK]" Foreground="#00f0ff" FontSize="12" LineHeight="20"/>
+                                </ScrollViewer>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- VISTA WTUBE -->
+                <Grid Name="ViewWTube" Visibility="Collapsed" Margin="25">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="0,0,0,15">
+                        <TextBlock Text="🎥 WTUBE QUANTUM — PROTOCOLO DE VIDEO P2P DESCENTRALIZADO" Foreground="#b829ff" FontSize="20" FontWeight="Bold" Effect="{StaticResource NeonPurple}"/>
+                        <TextBlock Text="Transmisión punto a punto mediante códec RQC con compresión cuántica." Foreground="#8888aa" FontSize="12"/>
+                    </StackPanel>
+
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Background="#0a0a12" BorderBrush="#00f0ff" BorderThickness="1" CornerRadius="10" Padding="15" Margin="0,0,10,0">
+                            <StackPanel>
+                                <Border Height="160" Background="#121220" CornerRadius="8">
+                                    <TextBlock Text="[STREAM RQC: 10.2 MB]&#x0a;Arquitectura de Raven Titan V5" Foreground="#00f0ff" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="DOCUMENTAL: NÚCLEOS NEURALES SOBERANOS" Foreground="#ffffff" FontWeight="Bold" FontSize="13" Margin="0,10,0,4"/>
+                                <TextBlock Text="Canal: NirvenLabs • 2.4M Vistas P2P" Foreground="#8888aa" FontSize="11"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="1" Background="#0a0a12" BorderBrush="#b829ff" BorderThickness="1" CornerRadius="10" Padding="15" Margin="5,0,5,0">
+                            <StackPanel>
+                                <Border Height="160" Background="#121220" CornerRadius="8">
+                                    <TextBlock Text="[STREAM RQC: 14.0 MB]&#x0a;Estrategias HFT y Arbitraje DeFi" Foreground="#b829ff" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="CURSO DE TRADING CUANTITATIVO Y AMMs" Foreground="#ffffff" FontWeight="Bold" FontSize="13" Margin="0,10,0,4"/>
+                                <TextBlock Text="Canal: Titan Quant • 1.8M Vistas P2P" Foreground="#8888aa" FontSize="11"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Background="#0a0a12" BorderBrush="#00ff88" BorderThickness="1" CornerRadius="10" Padding="15" Margin="10,0,0,0">
+                            <StackPanel>
+                                <Border Height="160" Background="#121220" CornerRadius="8">
+                                    <TextBlock Text="[STREAM RQC: 8.5 MB]&#x0a;Fitoquímica y Botánica Médica" Foreground="#00ff88" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="ENCICLOPEDIA DE PLANTAS Y METABOLITOS" Foreground="#ffffff" FontWeight="Bold" FontSize="13" Margin="0,10,0,4"/>
+                                <TextBlock Text="Canal: Soberano Bio • 950K Vistas P2P" Foreground="#8888aa" FontSize="11"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+                            <!-- VISTA GITHIGH -->
+                <Grid Name="ViewGitHigh" Visibility="Collapsed">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="340"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- COLUMNA IZQUIERDA: LISTA DE REPOSITORIOS Y ESTADO LAN -->
+                    <Border Grid.Column="0" Background="#08080d" BorderBrush="#181824" BorderThickness="0,0,1,0" Padding="18">
+                        <StackPanel>
+                            <TextBlock Text="📦 LABORATORIO GITHIGH LAN" Foreground="#00f0ff" FontSize="13" FontWeight="Bold" Margin="0,0,0,8" Effect="{StaticResource NeonCyan}"/>
+                            
+                            <Border Background="#0a1a12" BorderBrush="#00ff88" BorderThickness="1" CornerRadius="4" Padding="6,3" Margin="0,0,0,10">
+                                <TextBlock Text="🔒 100% AIR-GAPPED • TELEMETRÍA 0.0%" Foreground="#00ff88" FontSize="10" FontWeight="Bold" HorizontalAlignment="Center"/>
+                            </Border>
+
+                            <Border Background="#101018" BorderBrush="#252538" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,12">
+                                <StackPanel>
+                                    <TextBlock Text="🌐 NODO LOCAL (HOST): 127.0.0.1:5052" Foreground="#ffffff" FontWeight="Bold" FontSize="11"/>
+                                    <TextBlock Text="Protocolo: weed://githigh.lan/repos" Foreground="#00f0ff" FontSize="10" Margin="0,2,0,0"/>
+                                    <TextBlock Text="Modo: Laboratorio Privado en LAN" Foreground="#8888aa" FontSize="10" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <TextBlock Text="REPOSITORIOS SOBERANOS" Foreground="#8888aa" FontSize="11" FontWeight="Bold" Margin="0,0,0,8"/>
+
+                            <StackPanel Margin="0,0,0,10">
+                                <Button Name="BtnRepoTitan" Content="⚡ Raven_Titan_Engine" Style="{StaticResource TabBtn}" Margin="0,0,0,4" HorizontalContentAlignment="Left" Background="#161626" Foreground="#00f0ff" BorderBrush="#00f0ff"/>
+                                <Button Name="BtnRepoRavenOS" Content="📦 RavenOS (Desktop Soberano)" Style="{StaticResource TabBtn}" Margin="0,0,0,4" HorizontalContentAlignment="Left"/>
+                                <Button Name="BtnRepoRFV" Content="🛡️ Raven_Formal_Verifier" Style="{StaticResource TabBtn}" Margin="0,0,0,4" HorizontalContentAlignment="Left"/>
+                                <Button Name="BtnRepoWeedLink" Content="🌐 WeedLink_Browser" Style="{StaticResource TabBtn}" Margin="0,0,0,4" HorizontalContentAlignment="Left"/>
+                                <Button Name="BtnRepoMatrix" Content="📈 Matrix24X_Apex" Style="{StaticResource TabBtn}" Margin="0,0,0,4" HorizontalContentAlignment="Left"/>
+                                <Button Name="BtnRepoCorpus" Content="🧠 Corpus_Data_Engine" Style="{StaticResource TabBtn}" Margin="0,0,0,4" HorizontalContentAlignment="Left"/>
+                            </StackPanel>
+
+                            <Button Name="BtnSyncGit" Content="🔄 Sincronizar Repos LAN" Height="32" Background="#1a1228" Foreground="#b829ff" BorderBrush="#b829ff" BorderThickness="1" Margin="0,4,0,4" FontWeight="Bold" Cursor="Hand"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- COLUMNA DERECHA: DETALLES, EXPLORADOR Y VISOR DE CODIGO -->
+                    <Border Grid.Column="1" Padding="20">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- ENCABEZADO REPOSITORIO -->
+                            <Grid Grid.Row="0" Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Name="GitRepoTitle" Text="Maui-L3 / Raven_Titan_Engine" Foreground="#ffffff" FontSize="17" FontWeight="Bold"/>
+                                    <TextBlock Name="GitRepoDesc" Text="Motor Ajedrez V8 Bitboard, 4M Q-Table LMR en SharedArrayBuffer, Red NNUE (394 KB) y Modo Sparring." Foreground="#8888aa" FontSize="11" Margin="0,3,0,0"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Border Background="#121222" BorderBrush="#00f0ff" BorderThickness="1" CornerRadius="4" Padding="8,3" Margin="0,0,8,0">
+                                        <TextBlock Text="🌿 master" Foreground="#00f0ff" FontSize="10" FontWeight="Bold"/>
+                                    </Border>
+                                    <Border Background="#0a1a12" BorderBrush="#00ff88" BorderThickness="1" CornerRadius="4" Padding="8,3">
+                                        <TextBlock Text="⚡ Q.E.D. Verificado" Foreground="#00ff88" FontSize="10" FontWeight="Bold"/>
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- BARRA DE CLONADO LAN -->
+                            <Border Grid.Row="1" Background="#08080f" BorderBrush="#252538" BorderThickness="1" CornerRadius="6" Padding="10,6" Margin="0,0,0,12">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Column="0" Text="LAN Clone: " Foreground="#8888aa" FontSize="11" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBox Name="GitCloneBox" Grid.Column="1" Text="git clone http://127.0.0.1:5052/git/Raven_Titan_Engine.git" Background="Transparent" Foreground="#00ff88" FontSize="11" BorderThickness="0" IsReadOnly="True" VerticalAlignment="Center"/>
+                                    <Button Name="BtnCopyGitClone" Grid.Column="2" Content="📋 Copiar" Style="{StaticResource NavBtn}" Width="65" Height="24" FontSize="10" Margin="8,0,0,0"/>
+                                </Grid>
+                            </Border>
+
+                            <!-- EXPLORADOR Y VISOR -->
+                            <Grid Grid.Row="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="260"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0" Background="#090910" BorderBrush="#1a1a26" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,10,0">
+                                    <StackPanel>
+                                        <TextBlock Text="ARCHIVOS DEL REPOSITORIO" Foreground="#00f0ff" FontSize="11" FontWeight="Bold" Margin="0,0,0,8"/>
+                                        <ScrollViewer Height="340" VerticalScrollBarVisibility="Auto">
+                                            <TextBlock Name="GitFileList" Text="📁 core/&#x0a;  📄 raven_curriculum_soberano.js&#x0a;  📄 raven_formal_verifier.js&#x0a;  📄 raven_twin_dialectic_engine.js&#x0a;&#x0a;📁 brain/&#x0a;  📄 Raven_Titan_Sovereign.bin&#x0a;  📄 muscle_memory_chess.qbin&#x0a;&#x0a;📄 README.md&#x0a;📄 package.json&#x0a;📄 license.sovereign" Foreground="#ffffff" FontSize="11" LineHeight="19" FontFamily="Consolas, monospace"/>
+                                        </ScrollViewer>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Column="1" Background="#06060c" BorderBrush="#1a1a26" BorderThickness="1" CornerRadius="6" Padding="12">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+
+                                        <Border Grid.Row="0" Background="#10101c" CornerRadius="4" Padding="8,4" Margin="0,0,0,8">
+                                            <TextBlock Name="GitCodeHeader" Text="📄 raven_curriculum_soberano.js — 78.6 KB — NirvenLabs Sovereign Core" Foreground="#b829ff" FontSize="11" FontWeight="Bold"/>
+                                        </Border>
+
+                                        <ScrollViewer Grid.Row="1" Height="300" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                                            <TextBlock Name="GitCodeViewer" Text="// NIRVEN LABS DEEP TECH - SOVEREIGN ENGINE&#x0a;// Rebalanceo: 2 Cores Ajedrez | 2 Cores Alumnos Gemelos&#x0a;// Memoria: SharedArrayBuffer 4M Q-Table + 1M TT Cache&#x0a;&#x0a;function negamaxWorker(board, depth, alpha, beta, ply) {&#x0a;    if (ply > 0) {&#x0a;        if (board.halfmove >= 100) return 0;&#x0a;        // Deteccion de repeticion en arbol...&#x0a;    }&#x0a;    // Poda LMR Dinamica modulada por Q-Table...&#x0a;    return evalScore;&#x0a;}" Foreground="#00ff88" FontSize="11" LineHeight="17" FontFamily="Consolas, monospace"/>
+                                        </ScrollViewer>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+
+<!-- 5. BARRA DE ESTADO -->
+            <Border Grid.Row="4" Background="#07070b" BorderBrush="#151520" BorderThickness="0,1,0,0" Padding="16,0">
+                <Grid VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal">
+                        <TextBlock Text="WEEDLINK MESH: ONLINE" Foreground="#00ff88" FontSize="10" FontWeight="Bold" Margin="0,0,15,0"/>
+                        <TextBlock Text="3 Nodos Conectados (WebRTC E2EE)" Foreground="#8888aa" FontSize="10"/>
+                    </StackPanel>
+
+                    <TextBlock Grid.Column="1" Text="Cero Rastreadores • Cero Telemetría • 100% P2P Soberano" Foreground="#555577" FontSize="10" HorizontalAlignment="Center"/>
+
+                    <TextBlock Grid.Column="2" Text="v3.0.0 (Quantum Edition)" Foreground="#00f0ff" FontSize="10" FontWeight="Bold"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

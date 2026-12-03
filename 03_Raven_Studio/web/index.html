@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raven Studio [AppDesk Native]</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="studio-container">
+        
+        <!-- Toolbox (Barra de Herramientas) -->
+        <aside class="toolbox">
+            <div class="toolbox-header">
+                <h2>RAVEN STUDIO</h2>
+                <span class="badge">Drag & Drop</span>
+            </div>
+            
+            <div class="widget-list">
+                <h3>Vitals & Data</h3>
+                <div class="widget-item" draggable="true" data-type="chart">
+                    <div class="icon">📈</div>
+                    <span>ELO Chart</span>
+                </div>
+                <div class="widget-item" draggable="true" data-type="vitals">
+                    <div class="icon">🫀</div>
+                    <span>System Vitals</span>
+                </div>
+
+                <h3>Módulos de Arquitectura</h3>
+                <div class="widget-item" draggable="true" data-type="chat">
+                    <div class="icon">💬</div>
+                    <span>Raven Terminal</span>
+                </div>
+                <div class="widget-item" draggable="true" data-type="database">
+                    <div class="icon">🗄️</div>
+                    <span>DB Node (Visual)</span>
+                </div>
+                <div class="widget-item" draggable="true" data-type="server">
+                    <div class="icon">🖥️</div>
+                    <span>Server Node</span>
+                </div>
+            </div>
+
+            <div class="toolbox-footer">
+                <button id="clearBtn" class="action-btn clear">Reset Canvas</button>
+                <button id="saveBtn" class="action-btn save">Export System</button>
+            </div>
+        </aside>
+
+        <!-- Lienzo Principal (Canvas) -->
+        <main class="canvas-area">
+            <header class="canvas-header">
+                <div class="header-info">
+                    <h1>Lienzo Arquitectónico (Blueprint Mode)</h1>
+                    <p>Arrastra widgets desde el panel izquierdo para ensamblar tu Dashboard personalizado.</p>
+                </div>
+                <div class="status-indicator">
+                    <div class="dot"></div>
+                    <span>Canvas Activo</span>
+                </div>
+            </header>
+
+            <div class="canvas-board" id="canvasBoard">
+                <!-- Dropzone Area -->
+                <div class="drop-hint" id="dropHint">
+                    <h3>Suelte los módulos aquí</h3>
+                    <p>Diseña tu propia infraestructura táctica</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

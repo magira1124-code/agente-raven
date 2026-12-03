@@ -1,0 +1,20 @@
+Copyright (c) 2026 NirvenLabs / Nirven Node Labs. All Rights Reserved.
+
+SOURCE-AVAILABLE PUBLIC TECHNICAL SHOWCASE — NO LICENSE GRANTED
+
+This repository is published strictly as a public technical showcase for
+independent reading, inspection, and verification of the Agente Raven pure
+ISO C++20 architecture and formal verification modules.
+
+Unless explicitly authorized in writing by NirvenLabs / Nirven Node Labs:
+  1. You may view, clone, and locally compile the code solely for non-commercial
+     evaluation, auditing, and educational inspection.
+  2. You may NOT redistribute, sublicense, sell, host as a service, or
+     incorporate any part of this codebase into commercial or production
+     software or derivative products.
+  3. All intellectual property rights, trademarks, and integrity seals
+     (including 0x4E495256454E) remain the exclusive property of
+     NirvenLabs / Nirven Node Labs.
+
+THE SOFTWARE IS PROVIDED FOR INSPECTION "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED.
